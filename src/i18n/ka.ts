@@ -1,0 +1,97 @@
+/**
+ * Georgian UI strings. All user-facing text goes through this dictionary
+ * so English (or another language) can be added later by adding `en.ts`
+ * with the same shape.
+ */
+export const ka = {
+  common: {
+    search: "ძებნა",
+    searchPlaceholder: "მოძებნე ხელნაკეთი ნივთები…",
+    cart: "კალათა",
+    login: "შესვლა",
+    register: "რეგისტრაცია",
+    logout: "გასვლა",
+    account: "ჩემი ანგარიში",
+    menu: "მენიუ",
+    seeAll: "ყველას ნახვა",
+    loading: "იტვირთება…",
+    save: "შენახვა",
+    cancel: "გაუქმება",
+    from: "დან",
+  },
+  nav: {
+    categories: "კატეგორიები",
+    openShop: "გახსენი მაღაზია",
+    sellerDashboard: "მაღაზიის პანელი",
+    admin: "ადმინისტრირება",
+  },
+  home: {
+    heroTitle: "ხელით შექმნილი, გულით გაკეთებული",
+    heroSubtitle: "აღმოაჩინე ქართველი ხელოსნებისა და დიზაინერების უნიკალური ნამუშევრები.",
+    heroCta: "დაიწყე დათვალიერება",
+    sellCta: "გაყიდე შენი ნამუშევარი",
+    categoriesTitle: "კატეგორიები",
+    newArrivals: "ახალი ნივთები",
+    emptyProducts: "პროდუქტები ჯერ არ არის.",
+  },
+  auth: {
+    loginTitle: "შესვლა",
+    loginSubtitle: "კეთილი იყოს შენი დაბრუნება",
+    registerTitle: "რეგისტრაცია",
+    registerSubtitle: "შექმენი ანგარიში და დაიწყე ყიდვა ან გაყიდვა",
+    name: "სახელი და გვარი",
+    email: "ელფოსტა",
+    password: "პაროლი",
+    confirmPassword: "გაიმეორე პაროლი",
+    newPassword: "ახალი პაროლი",
+    passwordHint: "მინიმუმ 8 სიმბოლო, ასო და ციფრი",
+    submitLogin: "შესვლა",
+    submitRegister: "ანგარიშის შექმნა",
+    forgotPassword: "დაგავიწყდა პაროლი?",
+    noAccount: "არ გაქვს ანგარიში?",
+    haveAccount: "უკვე გაქვს ანგარიში?",
+    forgotTitle: "პაროლის აღდგენა",
+    forgotSubtitle: "შეიყვანე ელფოსტა და გამოგიგზავნით აღდგენის ბმულს",
+    sendLink: "ბმულის გაგზავნა",
+    backToLogin: "შესვლაზე დაბრუნება",
+    resetTitle: "ახალი პაროლი",
+    resetSubtitle: "დააყენე ახალი პაროლი შენი ანგარიშისთვის",
+    resetSubmit: "პაროლის შეცვლა",
+    resetInvalid: "აღდგენის ბმული არასწორია ან ვადა გაუვიდა.",
+    requestNewLink: "ახალი ბმულის მოთხოვნა",
+    verifyOkTitle: "ელფოსტა დადასტურებულია",
+    verifyOkText: "მადლობა! შენი ელფოსტა წარმატებით დადასტურდა.",
+    verifyFailTitle: "ბმული არასწორია",
+    verifyFailText: "დადასტურების ბმული არასწორია, უკვე გამოყენებულია ან ვადა გაუვიდა.",
+    goToAccount: "ჩემს ანგარიშზე გადასვლა",
+    submitting: "იგზავნება…",
+  },
+  account: {
+    title: "ჩემი ანგარიში",
+    welcome: "ანგარიში შეიქმნა! დადასტურების ბმული გამოგიგზავნეთ ელფოსტაზე.",
+    passwordReset: "პაროლი წარმატებით შეიცვალა.",
+    unverified: "შენი ელფოსტა ჯერ არ არის დადასტურებული.",
+    resend: "ბმულის ხელახლა გაგზავნა",
+    verified: "დადასტურებული",
+    profile: "პროფილი",
+    role: "როლი",
+    roles: { buyer: "მყიდველი", seller: "გამყიდველი", admin: "ადმინისტრატორი" },
+    orders: "შეკვეთები",
+    ordersSoon: "შეკვეთების ისტორია მალე დაემატება.",
+  },
+  footer: {
+    tagline: "ქართული ხელნაკეთი ნივთების ბაზარი.",
+    shop: "ყიდვა",
+    sell: "გაყიდვა",
+    help: "დახმარება",
+    terms: "წესები და პირობები",
+    privacy: "კონფიდენციალურობა",
+    contact: "კონტაქტი",
+    rights: "ყველა უფლება დაცულია.",
+  },
+} as const;
+
+export type Dictionary = typeof ka;
+
+/** Current UI dictionary. Swap for a locale lookup when more languages are added. */
+export const t: Dictionary = ka;
