@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# პირველი (Pirveli)
 
-## Getting Started
+A marketplace for handmade goods by Georgian makers: ceramics, enamel jewelry, felt, textiles, wood and leather. Georgian-only interface, prices in GEL.
 
-First, run the development server:
+![Pirveli home page](docs/screenshot.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Catalog: category pages, search with filters and sorting, product pages with photo gallery
+- Wishlist (saved in the browser)
+- Accounts: sign up, sign in, email verification, password reset (JWT in httpOnly cookies)
+- Multi-vendor model: shops approved by admins, 10% commission, mock payments
+- Animated hero: rotating 3D dot sculptures of seven crafts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16 (App Router) · MongoDB Atlas with Mongoose · Tailwind CSS 4 + shadcn/ui · Resend (email) · deployed on Vercel
 
-## Learn More
+## Run locally
 
-To learn more about Next.js, take a look at the following resources:
+1. Install dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Copy `.env.example` to `.env.local` and fill in `MONGODB_URI`, `JWT_SECRET` and `JWT_REFRESH_SECRET`.
+3. Create the categories and settings in the database:
+
+   ```bash
+   npm run seed
+   ```
+
+4. Start the dev server and open http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
+
+`GET /api/health` reports whether the app can reach MongoDB.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set the same variables in Vercel (Settings → Environment Variables), with `APP_URL` set to the deployed address and `RESEND_API_KEY` / `EMAIL_FROM` for emails. In MongoDB Atlas → Network Access, allow `0.0.0.0/0` so Vercel can connect.
