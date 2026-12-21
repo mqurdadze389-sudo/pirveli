@@ -1,21 +1,11 @@
 import "server-only";
 import { headers } from "next/headers";
-import { RateLimit } from "@/models/RateLimit";
+import { getRepo } from "@/lib/repos";
 
-/**
- * Fixed-window rate limit backed by MongoDB.
- * Returns true if the action is allowed. Caller must have connected to the DB.
- */
+/** Fixed-window rate limit (MongoDB or in-memory). Returns true if the action is allowed. */
 export async function rateLimit(key: string, limit: number, windowSeconds: number): Promise<boolean> {
-  const now = new Date();
-  // Start a fresh window if the old one expired (TTL cleanup can lag up to a minute).
-  await RateLimit.deleteOne({ key, expiresAt: { $lte: now } });
-  const doc = await RateLimit.findOneAndUpdate(
-    { key },
-    { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date(now.getTime() + windowSeconds * 1000) } },
-    { upsert: true, returnDocument: "after", lean: true },
-  );
-  return (doc?.count ?? 0) <= limit;
+  const repo = await getRepo();
+  return (await repo.hitRateLimit(key, windowSeconds)) <= limit;
 }
 
 /** Best-effort client IP (Vercel sets x-forwarded-for). */

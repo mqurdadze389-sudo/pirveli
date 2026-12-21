@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { t } from "@/i18n/ka";
 import { logoutAction } from "@/lib/auth/actions";
-import type { UserRole } from "@/models/User";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -15,31 +14,26 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function UserMenuDropdown({ name, role }: { name: string; role: UserRole }) {
+export function UserMenuDropdown({ name }: { name: string }) {
   const initial = name.trim().charAt(0).toUpperCase() || "?";
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon-lg" aria-label={t.common.account} className="rounded-full" />
+          <Button variant="ghost" size="icon-lg" aria-label={t.common.account} className="rounded-full hover:bg-sand-deep" />
         }
       >
-        <span className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
+        <span className="flex size-8 items-center justify-center rounded-full bg-olive text-sm font-bold text-sand-light">
           {initial}
         </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-56 rounded-xl border border-border bg-card shadow-none ring-0">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="truncate">{name}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<Link href="/account" />}>{t.common.account}</DropdownMenuItem>
-        {(role === "seller" || role === "admin") && (
-          <DropdownMenuItem render={<Link href="/seller" />}>{t.nav.sellerDashboard}</DropdownMenuItem>
-        )}
-        {role === "admin" && (
-          <DropdownMenuItem render={<Link href="/admin" />}>{t.nav.admin}</DropdownMenuItem>
-        )}
+        {/* Seller (/seller) and admin (/admin) links return in Phase 4, once those dashboards exist. */}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => logoutAction()}>{t.common.logout}</DropdownMenuItem>
       </DropdownMenuContent>

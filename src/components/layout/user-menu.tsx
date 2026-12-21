@@ -13,13 +13,13 @@ export async function UserMenu() {
       <Link
         href="/login"
         aria-label={t.common.login}
-        className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
+        className={buttonVariants({ variant: "ghost", size: "icon-lg", className: "rounded-full text-foreground hover:bg-sand-deep" })}
       >
         <UserIcon className="size-5" />
       </Link>
     );
   }
-  return <UserMenuDropdown name={claims.name} role={claims.role} />;
+  return <UserMenuDropdown name={claims.name} />;
 }
 
 export function UserMenuFallback() {

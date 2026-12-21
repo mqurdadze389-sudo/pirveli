@@ -1,10 +1,13 @@
 import mongoose from "mongoose";
 import { connection } from "next/server";
-import { connectDB } from "@/lib/db";
+import { connectDB, isDbConfigured } from "@/lib/db";
 
 /** GET /api/health — reports whether the app can reach MongoDB. */
 export async function GET() {
   await connection(); // always run at request time
+  if (!isDbConfigured()) {
+    return Response.json({ ok: true, db: "mock", source: "src/data/data.json" });
+  }
   try {
     await connectDB();
     await mongoose.connection.db?.admin().ping();

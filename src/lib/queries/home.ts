@@ -1,53 +1,53 @@
-import { connectDB, isDbConfigured } from "@/lib/db";
-import { Category, Product } from "@/models";
+import { cache } from "react";
+import { getRepo, type HomeCategory, type HomeProduct } from "@/lib/repos";
 
-export type HomeCategory = { id: string; name: string; slug: string };
-export type HomeProduct = {
-  id: string;
-  title: string;
-  slug: string;
-  price: number;
-  image: string | null;
-  hasVariants: boolean;
-};
+export type { HomeCategory, HomeProduct };
+
+export type HomeCategoryTile = HomeCategory & { image: string | null };
+
+export type HomeMaker = { shopName: string; count: number; items: HomeProduct[] };
 
 export type HomeData = {
-  categories: HomeCategory[];
+  categories: HomeCategoryTile[];
   products: HomeProduct[];
-  dbError: boolean;
+  makers: HomeMaker[];
+  mode: "mongo" | "mock" | "error";
 };
 
-/** Top-level categories + newest active products. Degrades to empty lists if the DB is unreachable. */
-export async function getHomeData(): Promise<HomeData> {
-  if (!isDbConfigured()) {
-    console.warn("[home] MONGODB_URI is not set: showing an empty catalog. Add it to .env.local.");
-    return { dbError: true, categories: [], products: [] };
-  }
+/** Top-level categories (each with a cover photo from its newest item) + newest products. Deduped per request. */
+export const getHomeData = cache(async (): Promise<HomeData> => {
   try {
-    await connectDB();
-    const [categories, products] = await Promise.all([
-      Category.find({ parent: null, isActive: true }).sort({ order: 1 }).limit(12).lean(),
-      Product.find({ status: "active" })
-        .sort({ createdAt: -1 })
-        .limit(12)
-        .select("title slug price images variants")
-        .lean(),
+    const repo = await getRepo();
+    const [categories, products, recent] = await Promise.all([
+      repo.listCategories(),
+      repo.listProducts({ limit: 8 }),
+      repo.listProducts({ limit: 60 }),
     ]);
-
+    // shortcut: one small query per category for its cover photo; fine for ~10 categories, store a cover image on Category if that grows.
+    const covers = await Promise.all(
+      categories.map((c) => repo.listProducts({ categoryId: c.id, limit: 1 })),
+    );
     return {
-      dbError: false,
-      categories: categories.map((c) => ({ id: String(c._id), name: c.name, slug: c.slug })),
-      products: products.map((p) => ({
-        id: String(p._id),
-        title: p.title,
-        slug: p.slug,
-        price: p.price,
-        image: p.images?.[0]?.url ?? null,
-        hasVariants: (p.variants?.length ?? 0) > 0,
-      })),
+      categories: categories.map((c, i) => ({ ...c, image: covers[i][0]?.image ?? null })),
+      products,
+      makers: groupByMaker(recent),
+      mode: repo.mode,
     };
   } catch (err) {
     console.error("[home] failed to load data:", err);
-    return { dbError: true, categories: [], products: [] };
+    return { mode: "error", categories: [], products: [], makers: [] };
   }
+});
+
+/** Makers with the most recent pieces first; up to 3 photos each. */
+function groupByMaker(products: HomeProduct[]): HomeMaker[] {
+  const byShop = new Map<string, HomeProduct[]>();
+  for (const p of products) {
+    if (!p.shopName) continue;
+    byShop.set(p.shopName, [...(byShop.get(p.shopName) ?? []), p]);
+  }
+  return [...byShop]
+    .map(([shopName, items]) => ({ shopName, count: items.length, items: items.filter((i) => i.image).slice(0, 3) }))
+    .filter((m) => m.items.length > 0)
+    .sort((a, b) => b.count - a.count);
 }

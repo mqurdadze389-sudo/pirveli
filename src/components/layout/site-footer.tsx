@@ -2,12 +2,14 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { siteConfig } from "@/config/site";
 import { t } from "@/i18n/ka";
+import { LogoMark } from "@/components/brand/logo-mark";
 
 const columns = [
   {
     title: t.footer.shop,
     links: [
-      { href: "/search", label: t.nav.categories },
+      { href: "/search", label: t.nav.allProducts },
+      { href: "/wishlist", label: t.nav.wishlist },
       { href: "/cart", label: t.common.cart },
     ],
   },
@@ -27,19 +29,23 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t bg-muted/40">
-      <div className="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-24 rounded-t-[2rem] bg-olive-deep text-sand-light">
+      <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-semibold">{siteConfig.name}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{t.footer.tagline}</p>
+          <LogoMark className="size-12 [&_rect]:fill-olive" />
+          <p className="sr-only">{siteConfig.name}</p>
+          <p className="mt-3 text-sm text-sand-light/70">{t.footer.tagline}</p>
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <p className="text-sm font-medium">{col.title}</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <p className="author text-xs text-sand-light/70">{col.title}</p>
+            <ul className="mt-2 text-sm">
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-foreground">
+                  <Link
+                    href={l.href}
+                    className="inline-flex min-h-11 items-center text-sand-light underline-offset-4 hover:underline"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -48,7 +54,7 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="container-page border-t py-4 text-xs text-muted-foreground">
+      <div className="container-page border-t border-sand-light/15 py-4 text-xs text-sand-light/70">
         © <CopyrightYear /> {siteConfig.name}. {t.footer.rights}
       </div>
     </footer>

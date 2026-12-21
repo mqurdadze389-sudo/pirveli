@@ -7,7 +7,6 @@ import { ResetPasswordForm } from "@/components/auth/forms";
 import { FormMessage } from "@/components/auth/form-parts";
 import { FormSkeleton } from "@/components/auth/form-skeleton";
 import { buttonVariants } from "@/components/ui/button";
-import { connectDB, isDbConfigured } from "@/lib/db";
 import { isOneTimeTokenValid } from "@/lib/auth/one-time-tokens";
 import { firstParam } from "@/lib/search-params";
 
@@ -26,9 +25,12 @@ export default function ResetPasswordPage({ searchParams }: PageProps<"/reset-pa
 async function ResetBody({ tokenPromise }: { tokenPromise: Promise<string | undefined> }) {
   const token = await tokenPromise;
   let valid = false;
-  if (token && isDbConfigured()) {
-    await connectDB();
-    valid = await isOneTimeTokenValid(token, "reset_password");
+  if (token) {
+    try {
+      valid = await isOneTimeTokenValid(token, "reset_password");
+    } catch (err) {
+      console.error("[auth] reset token check failed:", err);
+    }
   }
 
   if (!token || !valid) {

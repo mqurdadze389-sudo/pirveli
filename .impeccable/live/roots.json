@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "appRoot": "C:\\Users\\mqurd\\OneDrive\\Desktop\\pirveli",
+  "repoRoot": "C:\\Users\\mqurd\\OneDrive\\Desktop\\pirveli",
+  "contextRoot": "C:\\Users\\mqurd\\OneDrive\\Desktop\\pirveli",
+  "sessionRoot": "C:\\Users\\mqurd\\OneDrive\\Desktop\\pirveli\\.impeccable\\live",
+  "productPath": "C:\\Users\\mqurd\\OneDrive\\Desktop\\pirveli\\PRODUCT.md",
+  "designPath": "C:\\Users\\mqurd\\OneDrive\\Desktop\\pirveli\\DESIGN.md",
+  "resolvedFrom": "target:src\\app\\page.tsx"
+}

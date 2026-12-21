@@ -2,9 +2,8 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Types } from "mongoose";
-import { connectDB } from "@/lib/db";
-import { User, type UserRole } from "@/models/User";
+import { getRepo, type UserRecord } from "@/lib/repos";
+import type { UserRole } from "@/models/User";
 import {
   ACCESS_COOKIE,
   ACCESS_TTL_SECONDS,
@@ -21,41 +20,24 @@ import {
   type AccessClaims,
 } from "./jwt";
 
-type SessionUser = {
-  _id: Types.ObjectId | string;
-  role: UserRole;
-  name: string;
-  emailVerified: boolean;
-};
+type SessionUser = Pick<UserRecord, "id" | "role" | "name" | "emailVerified">;
 
 const MAX_SESSIONS_PER_USER = 10;
 
 function accessClaimsFor(user: SessionUser): AccessClaims {
-  return { sub: String(user._id), role: user.role, name: user.name, ev: user.emailVerified };
+  return { sub: user.id, role: user.role, name: user.name, ev: user.emailVerified };
 }
 
-/** Issue a fresh token pair (and persist the refresh id). Returns the tokens so callers outside a request scope (proxy) can set them. */
+/** Issue a fresh token pair (and persist the refresh id). Returns the tokens so route handlers can set them. */
 export async function issueTokens(user: SessionUser) {
   const jti = randomToken(24);
   const expiresAt = new Date(Date.now() + REFRESH_TTL_SECONDS * 1000);
-
-  // Store the new refresh id, drop expired ones, keep at most N devices.
-  await User.updateOne(
-    { _id: user._id },
-    { $pull: { refreshTokens: { expiresAt: { $lte: new Date() } } } },
-  );
-  await User.updateOne(
-    { _id: user._id },
-    {
-      $push: {
-        refreshTokens: { $each: [{ hash: sha256(jti), expiresAt }], $slice: -MAX_SESSIONS_PER_USER },
-      },
-    },
-  );
+  const repo = await getRepo();
+  await repo.addRefreshToken(user.id, sha256(jti), expiresAt, MAX_SESSIONS_PER_USER);
 
   const [accessToken, refreshToken] = await Promise.all([
     signAccessToken(accessClaimsFor(user)),
-    signRefreshToken({ sub: String(user._id), jti }),
+    signRefreshToken({ sub: user.id, jti }),
   ]);
   return { accessToken, refreshToken };
 }
@@ -79,17 +61,8 @@ export async function createSession(user: SessionUser) {
 export async function rotateRefreshToken(refreshToken: string | undefined) {
   const claims = await verifyRefreshToken(refreshToken);
   if (!claims) return null;
-
-  await connectDB();
-  const hash = sha256(claims.jti);
-
-  // Atomically consume this refresh id.
-  const user = await User.findOneAndUpdate(
-    { _id: claims.sub, "refreshTokens.hash": hash, status: "active" },
-    { $pull: { refreshTokens: { hash } } },
-    { returnDocument: "after", lean: true },
-  );
-
+  const repo = await getRepo();
+  const user = await repo.consumeRefreshToken(claims.sub, sha256(claims.jti));
   if (!user) return null;
   return issueTokens(user);
 }
@@ -99,16 +72,21 @@ export async function destroySession() {
   const jar = await cookies();
   const claims = await verifyRefreshToken(jar.get(REFRESH_COOKIE)?.value);
   if (claims) {
-    await connectDB();
-    await User.updateOne({ _id: claims.sub }, { $pull: { refreshTokens: { hash: sha256(claims.jti) } } });
+    try {
+      const repo = await getRepo();
+      await repo.removeRefreshToken(claims.sub, sha256(claims.jti));
+    } catch (err) {
+      console.error("[auth] could not revoke refresh token:", err);
+    }
   }
   jar.delete(ACCESS_COOKIE);
   jar.delete(REFRESH_COOKIE);
 }
 
 /** Sign out every device (after a password reset, for example). */
-export async function revokeAllSessions(userId: string | Types.ObjectId) {
-  await User.updateOne({ _id: userId }, { $set: { refreshTokens: [] } });
+export async function revokeAllSessions(userId: string) {
+  const repo = await getRepo();
+  await repo.clearRefreshTokens(userId);
 }
 
 /** Re-issue the access token after the user's role/name/verification changed. */
@@ -127,26 +105,19 @@ export const getSessionClaims = cache(async (): Promise<AccessClaims | null> => 
 });
 
 /**
- * Authoritative: verifies the token AND loads the user from the DB
+ * Authoritative: verifies the token AND loads the user from the data store
  * (so bans and role changes take effect immediately). Deduplicated per request.
  */
-export const getCurrentUser = cache(async () => {
+export const getCurrentUser = cache(async (): Promise<UserRecord | null> => {
   const claims = await getSessionClaims();
   if (!claims) return null;
-  await connectDB();
-  const user = await User.findById(claims.sub).select("email name role emailVerified status phone createdAt").lean();
+  const repo = await getRepo();
+  const user = await repo.findUserById(claims.sub);
   if (!user || user.status !== "active") return null;
-  return {
-    id: String(user._id),
-    email: user.email,
-    name: user.name,
-    role: user.role as UserRole,
-    emailVerified: user.emailVerified,
-    phone: user.phone ?? null,
-  };
+  return user;
 });
 
-export type CurrentUser = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
+export type CurrentUser = UserRecord;
 
 /** For pages/actions: returns the user or redirects to /login. */
 export async function requireUser(nextPath = "/account"): Promise<CurrentUser> {

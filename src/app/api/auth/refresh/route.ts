@@ -8,7 +8,6 @@ import {
   safeNext,
 } from "@/lib/auth/config";
 import { rotateRefreshToken } from "@/lib/auth/session";
-import { isDbConfigured } from "@/lib/db";
 
 /**
  * GET /api/auth/refresh?next=/path
@@ -21,12 +20,10 @@ export async function GET(request: NextRequest) {
   response.headers.set("Cache-Control", "no-store");
 
   let tokens = null;
-  if (isDbConfigured()) {
-    try {
-      tokens = await rotateRefreshToken(request.cookies.get(REFRESH_COOKIE)?.value);
-    } catch (err) {
-      console.error("[auth] refresh failed:", err);
-    }
+  try {
+    tokens = await rotateRefreshToken(request.cookies.get(REFRESH_COOKIE)?.value);
+  } catch (err) {
+    console.error("[auth] refresh failed:", err);
   }
 
   if (tokens) {

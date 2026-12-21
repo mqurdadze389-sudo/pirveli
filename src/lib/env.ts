@@ -6,7 +6,8 @@ import { z } from "zod";
  * Variables needed by later phases are optional here and tightened when used.
  */
 const schema = z.object({
-  MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
+  // Optional: without it the app runs on mock data from src/data/data.json.
+  MONGODB_URI: z.string().optional(),
   APP_URL: z.string().url().default("http://localhost:3000"),
 
   // Phase 2 — auth

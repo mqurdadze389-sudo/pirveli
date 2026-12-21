@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Georgian } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 
-const sans = Noto_Sans_Georgian({
+const sans = Google_Sans({
   variable: "--font-sans",
   subsets: ["georgian", "latin"],
   display: "swap",

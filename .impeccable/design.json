@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: Pirveli (პირველი)",
+  "extensions": {
+    "colorMeta": {
+      "olive": { "role": "primary", "displayName": "Swamp Olive", "canonical": "#56663a", "tonalRamp": ["#1f2615", "#2f3a22", "#435030", "#56663a", "#748350", "#8c9a63", "#c8cfa6", "#eef0e2"] },
+      "olive-deep": { "role": "primary", "displayName": "Deep Olive", "canonical": "#2f3a22" },
+      "olive-soft": { "role": "primary", "displayName": "Soft Olive", "canonical": "#c8cfa6" },
+      "sand": { "role": "neutral", "displayName": "Sand", "canonical": "#f4efe3", "tonalRamp": ["#262a1d", "#4a4838", "#66634f", "#b59f73", "#d8ccb3", "#e9e0cc", "#f4efe3", "#fbf8f1"] },
+      "sand-deep": { "role": "neutral", "displayName": "Sand Deep", "canonical": "#e9e0cc" },
+      "sand-light": { "role": "neutral", "displayName": "Sand Light", "canonical": "#fbf8f1" },
+      "foreground": { "role": "neutral", "displayName": "Olive Ink", "canonical": "#262a1d" },
+      "muted-foreground": { "role": "neutral", "displayName": "Muted", "canonical": "#66634f" },
+      "border": { "role": "neutral", "displayName": "Sand Stroke", "canonical": "#e2d8c3" },
+      "input": { "role": "neutral", "displayName": "Input Stroke", "canonical": "#d8ccb3" },
+      "ring": { "role": "primary", "displayName": "Ring", "canonical": "#8c9a63" },
+      "destructive": { "role": "secondary", "displayName": "Clay", "canonical": "#a8432c" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only; 2.25rem phone, 3.75rem sm, 4.5rem xl." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles, 1.5rem to 1.875rem; seller pitch 2.25rem." },
+      "title": { "displayName": "Title", "purpose": "Product page h1; 2.25rem, 3rem from sm." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and descriptions; card titles at 0.875rem; prices semibold tabular." },
+      "label": { "displayName": "Label", "purpose": "The author utility: footer column heads." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "color-hover", "value": "transition-colors 150ms", "purpose": "Fill and text colour changes on controls." },
+      { "name": "thumb-zoom", "value": "transform 300ms, scale 1.05", "purpose": "Category tiles and maker thumbnails on hover." },
+      { "name": "hero-flow", "value": "stroke-dashoffset to -560, linear infinite, 14s to 30s", "purpose": "Hero threads flowing; off under reduced motion." },
+      { "name": "hero-sway", "value": "translateY 14px, 9s ease-in-out infinite", "purpose": "Hero threads swaying; off under reduced motion." },
+      { "name": "hero-drift", "value": "translate(-6%, 8%) scale(1.08), 18s / 24s reverse ease-in-out infinite", "purpose": "Hero light pools; off under reduced motion." },
+      { "name": "scroll-row", "value": "scrollBy smooth, auto under prefers-reduced-motion", "purpose": "Scroll-row prev/next buttons." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Olive pill; the product cart button, disabled until checkout ships.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-btn-primary\" type=\"button\">კალათაში დამატება</button><button class=\"ds-btn-primary\" type=\"button\" disabled>კალათაში დამატება</button></div>",
+      "css": ".ds-wrap { display: grid; gap: 8px; width: 320px; font-family: 'Google Sans', sans-serif; } .ds-btn-primary { height: 44px; border: 0; border-radius: 9999px; background: #56663a; color: #fbf8f1; font: 500 14px 'Google Sans', sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-btn-primary:hover { background: #2f3a22; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px #8c9a63; } .ds-btn-primary:active { background: #2f3a22; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; background: #56663a; }"
+    },
+    {
+      "name": "Hero Buttons",
+      "kind": "button",
+      "refersTo": "button-hero",
+      "description": "Sand pill primary and light-stroke outline on the deep olive hero.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn-hero\" href=\"#\">ყველა ნივთი<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a><a class=\"ds-btn-ghost\" href=\"#\">ოსტატები</a></div>",
+      "css": ".ds-field { display: flex; gap: 12px; padding: 24px; background: #2f3a22; border-radius: 32px; font-family: 'Google Sans', sans-serif; } .ds-btn-hero, .ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; font-weight: 500; text-decoration: none; transition: background-color 150ms; } .ds-btn-hero { background: #fbf8f1; color: #2f3a22; } .ds-btn-hero:hover { background: #c8cfa6; } .ds-btn-ghost { color: #fbf8f1; border: 1px solid rgba(251,248,241,0.3); } .ds-btn-ghost:hover { background: rgba(251,248,241,0.1); } .ds-btn-hero:focus-visible, .ds-btn-ghost:focus-visible { outline: 3px solid #8c9a63; outline-offset: 2px; } .ds-btn-hero:active { background: #e9e0cc; } .ds-btn-ghost:active { background: rgba(251,248,241,0.15); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "44px round sand-light button with a light stroke: wishlist and scroll arrows.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\" aria-label=\"შენახვა\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e2d8c3; border-radius: 9999px; background: rgba(251,248,241,0.9); color: #262a1d; cursor: pointer; transition: background-color 150ms; } .ds-btn-outline:hover { background: #e9e0cc; } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px #8c9a63; } .ds-btn-outline:active { background: #d8ccb3; } .ds-btn-outline[aria-pressed=true] svg { fill: #56663a; color: #56663a; } .ds-btn-outline:disabled { opacity: 0.35; pointer-events: none; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "44px pill tag with a light stroke; the current one fills olive.",
+      "html": "<nav class=\"ds-chips\"><a class=\"ds-chip\" href=\"#\">კერამიკა</a><a class=\"ds-chip\" aria-current=\"page\" href=\"#\">სამკაული</a></nav>",
+      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; font-family: 'Google Sans', sans-serif; } .ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #e2d8c3; border-radius: 9999px; background: #fbf8f1; color: #262a1d; font-size: 14px; text-decoration: none; transition: background-color 150ms; } .ds-chip:hover { background: #e9e0cc; } .ds-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px #8c9a63; } .ds-chip[aria-current=page] { background: #56663a; color: #fbf8f1; } .ds-chip[aria-current=page]:hover { background: #2f3a22; } .ds-chip:active { background: #d8ccb3; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Pill field, light stroke, round olive submit.",
+      "html": "<form class=\"ds-search\" role=\"search\"><input class=\"ds-search-input\" type=\"search\" placeholder=\"მოძებნე საჩუქარი\" aria-label=\"ძიება\"><button class=\"ds-search-btn\" type=\"submit\" aria-label=\"ძიება\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></button></form>",
+      "css": ".ds-search { display: flex; align-items: center; width: 420px; height: 44px; padding: 4px; box-sizing: border-box; border: 1px solid #e2d8c3; border-radius: 9999px; background: #fbf8f1; font-family: 'Google Sans', sans-serif; } .ds-search:focus-within { box-shadow: 0 0 0 3px rgba(140,154,99,0.6); } .ds-search-input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 12px; font-size: 14px; color: #262a1d; outline: none; } .ds-search-input::placeholder { color: #66634f; } .ds-search-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 9999px; background: #56663a; color: #fbf8f1; cursor: pointer; } .ds-search-btn:hover { background: #2f3a22; } .ds-search-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(140,154,99,0.6); } .ds-search-btn:active { background: #2f3a22; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Rounded square image well, maker in olive, title, price, floating wishlist pill.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-img\"></div><p class=\"ds-maker\">თიხის სახლი</p><p class=\"ds-card-title\">ხელით მოხატული ჯამი</p><p class=\"ds-card-price\">45,00 ₾</p></a>",
+      "css": ".ds-card { display: block; width: 220px; color: #262a1d; text-decoration: none; border-radius: 22px; font-family: 'Google Sans', sans-serif; } .ds-card-img { aspect-ratio: 1; border-radius: 22px; background: #e9e0cc; } .ds-maker { margin: 12px 0 0; font-size: 12px; font-weight: 500; color: #56663a; } .ds-card-title { margin: 2px 0 0; font-size: 14px; text-underline-offset: 4px; } .ds-card:hover .ds-card-title { text-decoration: underline; } .ds-card:focus-visible { outline: none; box-shadow: 0 0 0 3px #8c9a63; } .ds-card:active .ds-card-img { background: #d8ccb3; } .ds-card-price { margin: 4px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Maker Card",
+      "kind": "card",
+      "refersTo": "maker-card",
+      "description": "3xl sand-light card: olive initial disc, name, count, three thumbnails.",
+      "html": "<a class=\"ds-maker-card\" href=\"#\"><div class=\"ds-maker-head\"><span class=\"ds-initial\">თ</span><div><p class=\"ds-maker-name\">თიხის სახლი</p><p class=\"ds-maker-count\">12 ნივთი</p></div></div><div class=\"ds-thumbs\"><span></span><span></span><span></span></div></a>",
+      "css": ".ds-maker-card { display: block; width: 360px; padding: 20px; box-sizing: border-box; border: 1px solid #e2d8c3; border-radius: 26px; background: #fbf8f1; color: #262a1d; text-decoration: none; font-family: 'Google Sans', sans-serif; } .ds-maker-head { display: flex; align-items: center; gap: 12px; } .ds-initial { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; background: #2f3a22; color: #fbf8f1; font-size: 18px; font-weight: 600; } .ds-maker-name { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.025em; } .ds-maker-count { margin: 0; font-size: 14px; color: #66634f; } .ds-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; } .ds-thumbs span { aspect-ratio: 4/5; border-radius: 17px; background: #e9e0cc; transition: background-color 150ms; } .ds-maker-card:hover .ds-thumbs span { background: #d8ccb3; } .ds-maker-card:focus-visible { outline: none; box-shadow: 0 0 0 3px #8c9a63; } .ds-maker-card:active { background: #f4efe3; }"
+    },
+    {
+      "name": "Hero Threads Panel",
+      "kind": "custom",
+      "refersTo": "hero-panel",
+      "description": "Signature: deep olive 2rem panel with flowing dashed threads and drifting light pools behind the headline; still under reduced motion.",
+      "html": "<section class=\"ds-hero\"><div class=\"ds-glow\"></div><svg class=\"ds-threads\" viewBox=\"0 0 600 300\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><path class=\"ds-t\" d=\"M -50 80 C 150 20, 250 160, 650 90\" stroke=\"#f4efe3\" stroke-opacity=\"0.55\" stroke-width=\"2\" stroke-dasharray=\"220 60\"/><path class=\"ds-t\" d=\"M -50 140 C 180 80, 240 220, 650 150\" stroke=\"#c8cfa6\" stroke-opacity=\"0.35\" stroke-width=\"1.25\" stroke-dasharray=\"6 14\"/><path class=\"ds-t\" d=\"M -50 200 C 120 140, 300 280, 650 210\" stroke=\"#c8cfa6\" stroke-opacity=\"0.35\" stroke-width=\"1.25\" stroke-dasharray=\"220 60\"/></svg><h1 class=\"ds-hero-h\">ქართველი ოსტატების ხელნაკეთი საჩუქრები</h1></section>",
+      "css": ".ds-hero { position: relative; overflow: hidden; isolation: isolate; width: 640px; padding: 56px 40px; box-sizing: border-box; border-radius: 32px; background: #2f3a22; color: #fbf8f1; font-family: 'Google Sans', sans-serif; } .ds-glow { position: absolute; top: -40%; right: -10%; width: 360px; height: 360px; border-radius: 9999px; background: rgba(200,207,166,0.35); filter: blur(64px); animation: ds-drift 18s ease-in-out infinite; } .ds-threads { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 45%); mask-image: linear-gradient(to right, transparent 0%, black 45%); } .ds-t { stroke-linecap: round; animation: ds-flow 18s linear infinite; } .ds-hero-h { position: relative; margin: 0; max-width: 420px; font-size: 40px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; } @keyframes ds-flow { to { stroke-dashoffset: -560; } } @keyframes ds-drift { 50% { transform: translate(-6%, 8%) scale(1.08); } } .ds-hero:focus-visible { outline: 3px solid #8c9a63; outline-offset: 2px; } .ds-hero:hover .ds-glow, .ds-hero:active .ds-glow { opacity: 1; } @media (prefers-reduced-motion: reduce) { .ds-t, .ds-glow { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Olive Thread",
+    "overview": "A calm, modern shop of Georgian handmade goods. Swamp olive sits on warm sand; every surface is soft, rounded and edged with a light sand stroke rather than a dark line. The one moving thing is the makers' thread: in the deep olive hero panel, loose dashed threads flow and sway while pale olive light pools drift behind the headline, masked so they fade into the text instead of sitting beside it as a picture.\n\nType is Google Sans with its Georgian subset, set semibold with tight tracking in sentence case. Display lines are large and quiet; no capitals treatment, no condensed lettering. Colour arrives as olive fills on controls and as two big olive panels (the hero and the footer), with a soft olive wash for the seller pitch.\n\nThis system replaces the rejected two-ink \"Georgian book cover\" world: no cobalt, no vermilion, no hard ink rules, no square print corners.",
+    "keyCharacteristics": [
+      "Olive and sand only; quiet tones are sand-derived, never neutral grey.",
+      "Light sand strokes (#e2d8c3) on every bordered surface; never dark outlines.",
+      "Generous rounding: cards 2xl and 3xl, big panels 2rem, buttons and chips full pill.",
+      "Google Sans, semibold, tight tracking, sentence case.",
+      "One animated hero backdrop that stops under reduced motion.",
+      "Every tappable target at least 44px."
+    ],
+    "rules": [
+      { "name": "The Olive-and-Sand Rule", "body": "The palette is olive and sand. No added hue, no neutral grey, no pure white or black. On olive panels, quiet text is sand-light at reduced opacity (70% to 80%), and strokes are sand-light at 15% to 30%.", "section": "colors" },
+      { "name": "The Light Stroke Rule", "body": "Borders are light: Sand Stroke on sand surfaces, translucent sand-light on olive. A dark outline anywhere is a defect.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "All text is sentence case Mkhedruli. No CSS uppercase, no Mtavruli display treatment, no letter-spaced small caps.", "section": "typography" },
+      { "name": "The Soft Panel Rule", "body": "Separate with a tone and a light stroke, never a shadow.", "section": "elevation" },
+      { "name": "The Rounded Rule", "body": "No square corners on cards, image wells, buttons or chips. Small surfaces go pill, containers go 2xl or larger.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do use olive (#56663a) for actions and deep olive (#2f3a22) for big panels and hover states, on sand (#f4efe3) and sand-light (#fbf8f1) surfaces.",
+      "Do edge surfaces with the light Sand Stroke (#e2d8c3), or sand-light at 15% to 30% on olive.",
+      "Do round cards 2xl or 3xl, big panels 2rem, and buttons, chips and fields as full pills.",
+      "Do set headings in Google Sans 600 with -0.025em tracking, sentence case.",
+      "Do give every tappable control at least 44px (`min-h-11`, `size-11`, `h-11`).",
+      "Do stop every looping animation under `prefers-reduced-motion: reduce`.",
+      "Do keep the cart button visible but disabled, with its explanatory note, until checkout ships."
+    ],
+    "donts": [
+      "Don't add a hue beyond olive and sand; clay (#a8432c) is for errors only.",
+      "Don't use dark or heavy outlines, or borders thicker than 1px.",
+      "Don't use square corners on cards, wells, buttons or chips.",
+      "Don't use drop shadows; separate with tone and a light stroke.",
+      "Don't use uppercase, Mtavruli display lines or eyebrow labels above headlines.",
+      "Don't add a second typeface."
+    ]
+  }
+}

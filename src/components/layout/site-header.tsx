@@ -1,66 +1,56 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { SearchIcon, ShoppingBagIcon } from "lucide-react";
+import { ShoppingBagIcon } from "lucide-react";
 import { UserMenu, UserMenuFallback } from "./user-menu";
 import { siteConfig } from "@/config/site";
 import { t } from "@/i18n/ka";
 import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { MobileNav } from "./mobile-nav";
+import { WishlistLink } from "@/components/wishlist/wishlist-link";
+import { DesktopSearch, MobileNavFallback, MobileNavLoader } from "./categories-menu";
+import { SearchForm } from "./search-form";
+import { LogoMark } from "@/components/brand/logo-mark";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center gap-4">
-        <MobileNav />
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur">
+      <div className="container-page flex h-14 items-center gap-2 lg:h-16 lg:gap-4">
+        <Suspense fallback={<MobileNavFallback />}>
+          <MobileNavLoader />
+        </Suspense>
 
-        <Link href="/" className="text-lg font-semibold tracking-tight">
-          {siteConfig.name}
+        <Link href="/" aria-label={siteConfig.name} className="flex size-11 items-center justify-center rounded-xl">
+          <LogoMark />
         </Link>
 
-        <form action="/search" className="relative mx-auto hidden w-full max-w-xl md:block">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            name="q"
-            type="search"
-            placeholder={t.common.searchPlaceholder}
-            aria-label={t.common.search}
-            className="h-10 rounded-full pl-9"
-          />
-        </form>
+        <div className="mx-auto hidden max-w-2xl flex-1 lg:block">
+          <Suspense fallback={<SearchForm />}>
+            <DesktopSearch />
+          </Suspense>
+        </div>
 
         <nav className="ml-auto flex items-center gap-1">
-          <Link
-            href="/sell"
-            className={buttonVariants({ variant: "ghost", className: "hidden lg:inline-flex" })}
-          >
-            {t.nav.openShop}
-          </Link>
-          <Suspense fallback={<UserMenuFallback />}>
-            <UserMenu />
-          </Suspense>
+          <WishlistLink />
+          <div className="hidden lg:block">
+            <Suspense fallback={<UserMenuFallback />}>
+              <UserMenu />
+            </Suspense>
+          </div>
           <Link
             href="/cart"
             aria-label={t.common.cart}
-            className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
+            className={buttonVariants({
+              variant: "ghost",
+              size: "icon-lg",
+              className: "size-11 rounded-full text-foreground hover:bg-sand-deep lg:size-9",
+            })}
           >
             <ShoppingBagIcon className="size-5" />
           </Link>
         </nav>
       </div>
 
-      {/* Mobile search */}
-      <div className="container-page pb-3 md:hidden">
-        <form action="/search" className="relative">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            name="q"
-            type="search"
-            placeholder={t.common.searchPlaceholder}
-            aria-label={t.common.search}
-            className="h-10 rounded-full pl-9"
-          />
-        </form>
+      <div className="container-page pb-3 lg:hidden">
+        <SearchForm />
       </div>
     </header>
   );

@@ -1,0 +1,1495 @@
+{
+  "_readme": [
+    "Mock data used when MONGODB_URI is not set, and seeded into MongoDB by `npm run seed`.",
+    "Every demo account's password is: demo1234",
+    "Prices are in tetri (1 GEL = 100 tetri). Images are placeholders from picsum.photos.",
+    "Regenerate hashes with bcrypt if you change the password."
+  ],
+  "users": [
+    {
+      "_id": "64a000000000000000000001",
+      "name": "ადმინი",
+      "email": "admin@pirveli.test",
+      "role": "admin",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-01T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000002",
+      "name": "ნინო ბერიძე",
+      "email": "nino@pirveli.test",
+      "role": "seller",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-02T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000003",
+      "name": "გიორგი კაპანაძე",
+      "email": "giorgi@pirveli.test",
+      "role": "seller",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-03T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000004",
+      "name": "მარიამ ლომიძე",
+      "email": "mariam@pirveli.test",
+      "role": "seller",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-04T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000005",
+      "name": "დავით ჯაფარიძე",
+      "email": "davit@pirveli.test",
+      "role": "buyer",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-05T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000006",
+      "name": "ანა გელაშვილი",
+      "email": "ana@pirveli.test",
+      "role": "buyer",
+      "emailVerified": false,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-06T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000007",
+      "name": "ლევან ხუციშვილი",
+      "email": "levan@pirveli.test",
+      "role": "seller",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-07T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000008",
+      "name": "თამარ ჩხეიძე",
+      "email": "tamar@pirveli.test",
+      "role": "seller",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-08T00:00:00.000Z"
+    },
+    {
+      "_id": "64a000000000000000000009",
+      "name": "ნიკა მესხი",
+      "email": "nika@pirveli.test",
+      "role": "seller",
+      "emailVerified": true,
+      "passwordHash": "$2b$10$uMBwp2IKWJvUBwWdpJ2fP.zmfUqstPbuzzhRvytw4mHztzRPHjCEW",
+      "status": "active",
+      "createdAt": "2026-11-09T00:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "_id": "64b000000000000000000001",
+      "name": "სამკაულები",
+      "slug": "jewelry",
+      "parent": null,
+      "order": 1,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000002",
+      "name": "კერამიკა",
+      "slug": "ceramics",
+      "parent": null,
+      "order": 2,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000003",
+      "name": "თექა",
+      "slug": "felt",
+      "parent": null,
+      "order": 3,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000004",
+      "name": "ტექსტილი",
+      "slug": "textiles",
+      "parent": null,
+      "order": 4,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000005",
+      "name": "ხის ნაკეთობები",
+      "slug": "wood",
+      "parent": null,
+      "order": 5,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000006",
+      "name": "ტყავის ნაწარმი",
+      "slug": "leather",
+      "parent": null,
+      "order": 6,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000007",
+      "name": "ხელოვნება",
+      "slug": "art",
+      "parent": null,
+      "order": 7,
+      "isActive": true
+    },
+    {
+      "_id": "64b000000000000000000008",
+      "name": "სახლი და დეკორი",
+      "slug": "home-decor",
+      "parent": null,
+      "order": 8,
+      "isActive": true
+    }
+  ],
+  "shops": [
+    {
+      "_id": "64c000000000000000000001",
+      "owner": "64a000000000000000000002",
+      "name": "მინანქრის სახლი",
+      "slug": "minankris-sakhli",
+      "bio": "ტიხრული მინანქრის სამკაულები, ხელით შექმნილი თბილისში.",
+      "logo": {
+        "url": "https://picsum.photos/seed/minankris-sakhli-logo/800/800",
+        "publicId": "mock/minankris-sakhli-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/minankris-sakhli-banner/800/800",
+        "publicId": "mock/minankris-sakhli-banner"
+      },
+      "status": "approved",
+      "shipping": {
+        "tbilisi": 500,
+        "regions": 1000,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000001",
+        "accountHolder": "ნინო ბერიძე"
+      },
+      "approvedAt": "2026-11-10T00:00:00.000Z",
+      "createdAt": "2026-11-11T00:00:00.000Z"
+    },
+    {
+      "_id": "64c000000000000000000002",
+      "owner": "64a000000000000000000003",
+      "name": "თიხის ფერები",
+      "slug": "tikhis-perebi",
+      "bio": "კერამიკა და ჭურჭელი ქართული ორნამენტებით.",
+      "logo": {
+        "url": "https://picsum.photos/seed/tikhis-perebi-logo/800/800",
+        "publicId": "mock/tikhis-perebi-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/tikhis-perebi-banner/800/800",
+        "publicId": "mock/tikhis-perebi-banner"
+      },
+      "status": "approved",
+      "shipping": {
+        "tbilisi": 700,
+        "regions": 1200,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000002",
+        "accountHolder": "გიორგი კაპანაძე"
+      },
+      "approvedAt": "2026-11-12T00:00:00.000Z",
+      "createdAt": "2026-11-13T00:00:00.000Z"
+    },
+    {
+      "_id": "64c000000000000000000003",
+      "owner": "64a000000000000000000004",
+      "name": "თექის სამყარო",
+      "slug": "tekis-samkaro",
+      "bio": "ბუნებრივი მატყლის თექის ნაწარმი თუშეთიდან.",
+      "logo": {
+        "url": "https://picsum.photos/seed/tekis-samkaro-logo/800/800",
+        "publicId": "mock/tekis-samkaro-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/tekis-samkaro-banner/800/800",
+        "publicId": "mock/tekis-samkaro-banner"
+      },
+      "status": "approved",
+      "shipping": {
+        "tbilisi": 600,
+        "regions": 1000,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000003",
+        "accountHolder": "მარიამ ლომიძე"
+      },
+      "approvedAt": "2026-11-14T00:00:00.000Z",
+      "createdAt": "2026-11-15T00:00:00.000Z"
+    },
+    {
+      "_id": "64c000000000000000000004",
+      "owner": "64a000000000000000000006",
+      "name": "ანას ხის სახელოსნო",
+      "slug": "anas-khis-saxelosno",
+      "bio": "ხის სათამაშოები და სამზარეულოს ნივთები.",
+      "logo": {
+        "url": "https://picsum.photos/seed/anas-khis-saxelosno-logo/800/800",
+        "publicId": "mock/anas-khis-saxelosno-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/anas-khis-saxelosno-banner/800/800",
+        "publicId": "mock/anas-khis-saxelosno-banner"
+      },
+      "status": "pending",
+      "shipping": {
+        "tbilisi": 500,
+        "regions": 1000,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000004",
+        "accountHolder": "ანა გელაშვილი"
+      },
+      "approvedAt": null,
+      "createdAt": "2026-11-16T00:00:00.000Z"
+    },
+    {
+      "_id": "64c000000000000000000005",
+      "owner": "64a000000000000000000007",
+      "name": "კაკლის სახელოსნო",
+      "slug": "kaklis-saxelosno",
+      "bio": "კაკლის ხის ჭურჭელი და დეკორი, ხელით გამოთლილი კახეთში.",
+      "logo": {
+        "url": "https://picsum.photos/seed/kaklis-saxelosno-logo/800/800",
+        "publicId": "mock/kaklis-saxelosno-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/kaklis-saxelosno-banner/800/800",
+        "publicId": "mock/kaklis-saxelosno-banner"
+      },
+      "status": "approved",
+      "shipping": {
+        "tbilisi": 600,
+        "regions": 1200,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000005",
+        "accountHolder": "ლევან ხუციშვილი"
+      },
+      "approvedAt": "2026-11-17T00:00:00.000Z",
+      "createdAt": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "_id": "64c000000000000000000006",
+      "owner": "64a000000000000000000008",
+      "name": "ტყავის ოსტატი",
+      "slug": "tyavis-ostati",
+      "bio": "ნატურალური ტყავის ჩანთები და აქსესუარები ქუთაისიდან.",
+      "logo": {
+        "url": "https://picsum.photos/seed/tyavis-ostati-logo/800/800",
+        "publicId": "mock/tyavis-ostati-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/tyavis-ostati-banner/800/800",
+        "publicId": "mock/tyavis-ostati-banner"
+      },
+      "status": "approved",
+      "shipping": {
+        "tbilisi": 500,
+        "regions": 1000,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000006",
+        "accountHolder": "თამარ ჩხეიძე"
+      },
+      "approvedAt": "2026-11-19T00:00:00.000Z",
+      "createdAt": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "_id": "64c000000000000000000007",
+      "owner": "64a000000000000000000009",
+      "name": "ხალიჩის ძაფი",
+      "slug": "khalichis-dzapi",
+      "bio": "ხელით ნაქსოვი ფარდაგები და ტექსტილი ძველი ქართული ორნამენტებით.",
+      "logo": {
+        "url": "https://picsum.photos/seed/khalichis-dzapi-logo/800/800",
+        "publicId": "mock/khalichis-dzapi-logo"
+      },
+      "banner": {
+        "url": "https://picsum.photos/seed/khalichis-dzapi-banner/800/800",
+        "publicId": "mock/khalichis-dzapi-banner"
+      },
+      "status": "approved",
+      "shipping": {
+        "tbilisi": 800,
+        "regions": 1500,
+        "processingDays": 3
+      },
+      "payout": {
+        "bankName": "საქართველოს ბანკი",
+        "iban": "GE00BG000000000000000007",
+        "accountHolder": "ნიკა მესხი"
+      },
+      "approvedAt": "2026-11-21T00:00:00.000Z",
+      "createdAt": "2026-11-22T00:00:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "_id": "64d000000000000000000001",
+      "shop": "64c000000000000000000001",
+      "category": "64b000000000000000000001",
+      "title": "მინანქრის საყურეები „ვაზი“",
+      "slug": "minankris-sayureebi-vazi",
+      "description": "ვერცხლის საყურეები ტიხრული მინანქრით, ვაზის მოტივით.",
+      "tags": [
+        "მინანქარი",
+        "ვერცხლი",
+        "საყურე"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/minankris-sayureebi-vazi/800/800",
+          "publicId": "mock/minankris-sayureebi-vazi"
+        },
+        {
+          "url": "https://picsum.photos/seed/minankris-sayureebi-vazi-2/800/800",
+          "publicId": "mock/minankris-sayureebi-vazi-2"
+        }
+      ],
+      "price": 12000,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 24,
+      "createdAt": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000002",
+      "shop": "64c000000000000000000001",
+      "category": "64b000000000000000000001",
+      "title": "მინანქრის გულსაკიდი „ბორჯღალი“",
+      "slug": "minankris-gulsakidi-borjgali",
+      "description": "ბორჯღალის ორნამენტი, ვერცხლის ჯაჭვით.",
+      "tags": [
+        "ბორჯღალი",
+        "გულსაკიდი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/minankris-gulsakidi-borjgali/800/800",
+          "publicId": "mock/minankris-gulsakidi-borjgali"
+        },
+        {
+          "url": "https://picsum.photos/seed/minankris-gulsakidi-borjgali-2/800/800",
+          "publicId": "mock/minankris-gulsakidi-borjgali-2"
+        }
+      ],
+      "price": 9500,
+      "stock": 10,
+      "options": [
+        {
+          "name": "ჯაჭვის სიგრძე",
+          "values": [
+            "40 სმ",
+            "45 სმ",
+            "50 სმ"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000001",
+          "sku": null,
+          "optionValues": {
+            "ჯაჭვის სიგრძე": "40 სმ"
+          },
+          "price": 9500,
+          "stock": 5
+        },
+        {
+          "_id": "64e000000000000000000002",
+          "sku": null,
+          "optionValues": {
+            "ჯაჭვის სიგრძე": "45 სმ"
+          },
+          "price": 10000,
+          "stock": 5
+        },
+        {
+          "_id": "64e000000000000000000003",
+          "sku": null,
+          "optionValues": {
+            "ჯაჭვის სიგრძე": "50 სმ"
+          },
+          "price": 10500,
+          "stock": 5
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 31,
+      "createdAt": "2026-11-24T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000003",
+      "shop": "64c000000000000000000001",
+      "category": "64b000000000000000000001",
+      "title": "ბეჭედი მინანქრით",
+      "slug": "bechedi-minanqrit",
+      "description": "ვერცხლის ბეჭედი ცისფერი მინანქრით.",
+      "tags": [
+        "ბეჭედი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/bechedi-minanqrit/800/800",
+          "publicId": "mock/bechedi-minanqrit"
+        },
+        {
+          "url": "https://picsum.photos/seed/bechedi-minanqrit-2/800/800",
+          "publicId": "mock/bechedi-minanqrit-2"
+        }
+      ],
+      "price": 15000,
+      "stock": 10,
+      "options": [
+        {
+          "name": "ზომა",
+          "values": [
+            "16",
+            "17",
+            "18",
+            "19"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000004",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "16"
+          },
+          "price": 15000,
+          "stock": 3
+        },
+        {
+          "_id": "64e000000000000000000005",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "17"
+          },
+          "price": 15000,
+          "stock": 3
+        },
+        {
+          "_id": "64e000000000000000000006",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "18"
+          },
+          "price": 15000,
+          "stock": 3
+        },
+        {
+          "_id": "64e000000000000000000007",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "19"
+          },
+          "price": 16000,
+          "stock": 3
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000004",
+      "shop": "64c000000000000000000001",
+      "category": "64b000000000000000000001",
+      "title": "სამაჯური სახელით",
+      "slug": "samaji-saxelit",
+      "description": "მინანქრის სამაჯური შენი არჩეული სახელით ან ინიციალებით.",
+      "tags": [
+        "პერსონალური",
+        "საჩუქარი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/samaji-saxelit/800/800",
+          "publicId": "mock/samaji-saxelit"
+        },
+        {
+          "url": "https://picsum.photos/seed/samaji-saxelit-2/800/800",
+          "publicId": "mock/samaji-saxelit-2"
+        }
+      ],
+      "price": 8000,
+      "stock": null,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": true,
+        "label": "სახელი ან ინიციალები",
+        "maxLength": 12,
+        "required": true
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-11-26T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000005",
+      "shop": "64c000000000000000000002",
+      "category": "64b000000000000000000002",
+      "title": "ხელით მოხატული ჯამი",
+      "slug": "khelit-moxatuli-jami",
+      "description": "კერამიკული ჯამი ქართული ორნამენტით, მიკროტალღურისთვის უსაფრთხო.",
+      "tags": [
+        "ჯამი",
+        "ჭურჭელი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/khelit-moxatuli-jami/800/800",
+          "publicId": "mock/khelit-moxatuli-jami"
+        },
+        {
+          "url": "https://picsum.photos/seed/khelit-moxatuli-jami-2/800/800",
+          "publicId": "mock/khelit-moxatuli-jami-2"
+        }
+      ],
+      "price": 4500,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 40,
+      "createdAt": "2026-11-27T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000006",
+      "shop": "64c000000000000000000002",
+      "category": "64b000000000000000000002",
+      "title": "ღვინის დოქი",
+      "slug": "gvinis-doqi",
+      "description": "ტრადიციული ფორმის თიხის დოქი, 1 ლიტრი.",
+      "tags": [
+        "ღვინო",
+        "დოქი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/gvinis-doqi/800/800",
+          "publicId": "mock/gvinis-doqi"
+        },
+        {
+          "url": "https://picsum.photos/seed/gvinis-doqi-2/800/800",
+          "publicId": "mock/gvinis-doqi-2"
+        }
+      ],
+      "price": 7000,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 18,
+      "createdAt": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000007",
+      "shop": "64c000000000000000000002",
+      "category": "64b000000000000000000002",
+      "title": "ყავის ფინჯნების ნაკრები",
+      "slug": "yavis-finjnebis-nakrebi",
+      "description": "ორი ფინჯანი და ლამბაქი, მინანქრის ჭიქურით.",
+      "tags": [
+        "ყავა",
+        "ნაკრები"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/yavis-finjnebis-nakrebi/800/800",
+          "publicId": "mock/yavis-finjnebis-nakrebi"
+        },
+        {
+          "url": "https://picsum.photos/seed/yavis-finjnebis-nakrebi-2/800/800",
+          "publicId": "mock/yavis-finjnebis-nakrebi-2"
+        }
+      ],
+      "price": 8500,
+      "stock": 10,
+      "options": [
+        {
+          "name": "ფერი",
+          "values": [
+            "ლურჯი",
+            "მწვანე",
+            "თეთრი"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000008",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "ლურჯი"
+          },
+          "price": 8500,
+          "stock": 4
+        },
+        {
+          "_id": "64e000000000000000000009",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "მწვანე"
+          },
+          "price": 8500,
+          "stock": 2
+        },
+        {
+          "_id": "64e000000000000000000010",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "თეთრი"
+          },
+          "price": 8000,
+          "stock": 6
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000008",
+      "shop": "64c000000000000000000002",
+      "category": "64b000000000000000000008",
+      "title": "კერამიკული ვაზა",
+      "slug": "keramikuli-vaza",
+      "description": "მაღალი ვაზა რელიეფური ზედაპირით.",
+      "tags": [
+        "ვაზა",
+        "დეკორი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/keramikuli-vaza/800/800",
+          "publicId": "mock/keramikuli-vaza"
+        },
+        {
+          "url": "https://picsum.photos/seed/keramikuli-vaza-2/800/800",
+          "publicId": "mock/keramikuli-vaza-2"
+        }
+      ],
+      "price": 11000,
+      "stock": 3,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000009",
+      "shop": "64c000000000000000000002",
+      "category": "64b000000000000000000002",
+      "title": "თეფში წარწერით",
+      "slug": "tefshi-tsartserit",
+      "description": "მოხატული თეფში შენი არჩეული წარწერით — საუკეთესო საჩუქარი.",
+      "tags": [
+        "საჩუქარი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tefshi-tsartserit/800/800",
+          "publicId": "mock/tefshi-tsartserit"
+        },
+        {
+          "url": "https://picsum.photos/seed/tefshi-tsartserit-2/800/800",
+          "publicId": "mock/tefshi-tsartserit-2"
+        }
+      ],
+      "price": 6000,
+      "stock": null,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": true,
+        "label": "წარწერა",
+        "maxLength": 30,
+        "required": true
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000010",
+      "shop": "64c000000000000000000003",
+      "category": "64b000000000000000000003",
+      "title": "თექის ჩუსტები",
+      "slug": "tekis-chustebi",
+      "description": "თბილი თექის ჩუსტები ნატურალური მატყლისგან.",
+      "tags": [
+        "ჩუსტები",
+        "მატყლი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tekis-chustebi/800/800",
+          "publicId": "mock/tekis-chustebi"
+        },
+        {
+          "url": "https://picsum.photos/seed/tekis-chustebi-2/800/800",
+          "publicId": "mock/tekis-chustebi-2"
+        }
+      ],
+      "price": 5500,
+      "stock": 10,
+      "options": [
+        {
+          "name": "ზომა",
+          "values": [
+            "36-37",
+            "38-39",
+            "40-41",
+            "42-43"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000011",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "36-37"
+          },
+          "price": 5500,
+          "stock": 6
+        },
+        {
+          "_id": "64e000000000000000000012",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "38-39"
+          },
+          "price": 5500,
+          "stock": 6
+        },
+        {
+          "_id": "64e000000000000000000013",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "40-41"
+          },
+          "price": 6000,
+          "stock": 6
+        },
+        {
+          "_id": "64e000000000000000000014",
+          "sku": null,
+          "optionValues": {
+            "ზომა": "42-43"
+          },
+          "price": 6000,
+          "stock": 6
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 52,
+      "createdAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000011",
+      "shop": "64c000000000000000000003",
+      "category": "64b000000000000000000003",
+      "title": "თექის ქუდი",
+      "slug": "tekis-qudi",
+      "description": "ტრადიციული ფორმის თექის ქუდი.",
+      "tags": [
+        "ქუდი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tekis-qudi/800/800",
+          "publicId": "mock/tekis-qudi"
+        },
+        {
+          "url": "https://picsum.photos/seed/tekis-qudi-2/800/800",
+          "publicId": "mock/tekis-qudi-2"
+        }
+      ],
+      "price": 6500,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 12,
+      "createdAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000012",
+      "shop": "64c000000000000000000003",
+      "category": "64b000000000000000000008",
+      "title": "თექის ხალიჩა",
+      "slug": "tekis-xalicha",
+      "description": "ხელნაკეთი თექის ხალიჩა, 120×80 სმ.",
+      "tags": [
+        "ხალიჩა",
+        "ინტერიერი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tekis-xalicha/800/800",
+          "publicId": "mock/tekis-xalicha"
+        },
+        {
+          "url": "https://picsum.photos/seed/tekis-xalicha-2/800/800",
+          "publicId": "mock/tekis-xalicha-2"
+        }
+      ],
+      "price": 32000,
+      "stock": 2,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000013",
+      "shop": "64c000000000000000000003",
+      "category": "64b000000000000000000003",
+      "title": "თექის სათამაშო ცხვარი",
+      "slug": "tekis-satamasho-cxvari",
+      "description": "რბილი სათამაშო ბავშვებისთვის.",
+      "tags": [
+        "სათამაშო",
+        "ბავშვები"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tekis-satamasho-cxvari/800/800",
+          "publicId": "mock/tekis-satamasho-cxvari"
+        },
+        {
+          "url": "https://picsum.photos/seed/tekis-satamasho-cxvari-2/800/800",
+          "publicId": "mock/tekis-satamasho-cxvari-2"
+        }
+      ],
+      "price": 3000,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 33,
+      "createdAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000014",
+      "shop": "64c000000000000000000003",
+      "category": "64b000000000000000000004",
+      "title": "მატყლის შარფი",
+      "slug": "matylis-sharfi",
+      "description": "ხელით ნაქსოვი შარფი ბუნებრივი ფერებით.",
+      "tags": [
+        "შარფი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/matylis-sharfi/800/800",
+          "publicId": "mock/matylis-sharfi"
+        },
+        {
+          "url": "https://picsum.photos/seed/matylis-sharfi-2/800/800",
+          "publicId": "mock/matylis-sharfi-2"
+        }
+      ],
+      "price": 7500,
+      "stock": 10,
+      "options": [
+        {
+          "name": "ფერი",
+          "values": [
+            "ნაცრისფერი",
+            "ყავისფერი"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000015",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "ნაცრისფერი"
+          },
+          "price": 7500,
+          "stock": 5
+        },
+        {
+          "_id": "64e000000000000000000016",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "ყავისფერი"
+          },
+          "price": 7500,
+          "stock": 0
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000015",
+      "shop": "64c000000000000000000001",
+      "category": "64b000000000000000000007",
+      "title": "მინანქრის ხატი",
+      "slug": "minankris-xati",
+      "description": "ტიხრული მინანქრის ხატი, ხის ჩარჩოში.",
+      "tags": [
+        "ხატი",
+        "ხელოვნება"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/minankris-xati/800/800",
+          "publicId": "mock/minankris-xati"
+        },
+        {
+          "url": "https://picsum.photos/seed/minankris-xati-2/800/800",
+          "publicId": "mock/minankris-xati-2"
+        }
+      ],
+      "price": 45000,
+      "stock": 1,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000016",
+      "shop": "64c000000000000000000002",
+      "category": "64b000000000000000000007",
+      "title": "კედლის კერამიკული პანო",
+      "slug": "kedlis-panno",
+      "description": "კერამიკული ფილებისგან აწყობილი პანო.",
+      "tags": [
+        "პანო",
+        "ინტერიერი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/kedlis-panno/800/800",
+          "publicId": "mock/kedlis-panno"
+        },
+        {
+          "url": "https://picsum.photos/seed/kedlis-panno-2/800/800",
+          "publicId": "mock/kedlis-panno-2"
+        }
+      ],
+      "price": 28000,
+      "stock": 2,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000017",
+      "shop": "64c000000000000000000005",
+      "category": "64b000000000000000000005",
+      "title": "კაკლის საჭრელი დაფა",
+      "slug": "kaklis-sachreli-dafa",
+      "description": "მყარი კაკლის დაფა, დამუშავებული სელის ზეთით.",
+      "tags": [
+        "სამზარეულო",
+        "დაფა"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/kaklis-sachreli-dafa/800/800",
+          "publicId": "mock/kaklis-sachreli-dafa"
+        },
+        {
+          "url": "https://picsum.photos/seed/kaklis-sachreli-dafa-2/800/800",
+          "publicId": "mock/kaklis-sachreli-dafa-2"
+        }
+      ],
+      "price": 6500,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 21,
+      "createdAt": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000018",
+      "shop": "64c000000000000000000005",
+      "category": "64b000000000000000000005",
+      "title": "ხის კოვზების ნაკრები",
+      "slug": "khis-kovzebis-nakrebi",
+      "description": "სამი ხელით გამოთლილი კოვზი სხვადასხვა ზომის.",
+      "tags": [
+        "კოვზი",
+        "ნაკრები"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/khis-kovzebis-nakrebi/800/800",
+          "publicId": "mock/khis-kovzebis-nakrebi"
+        },
+        {
+          "url": "https://picsum.photos/seed/khis-kovzebis-nakrebi-2/800/800",
+          "publicId": "mock/khis-kovzebis-nakrebi-2"
+        }
+      ],
+      "price": 4000,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 15,
+      "createdAt": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000019",
+      "shop": "64c000000000000000000005",
+      "category": "64b000000000000000000008",
+      "title": "ხის სასანთლე",
+      "slug": "khis-sasantle",
+      "description": "კაკლის ხის სასანთლე ჩაღრმავებული ორნამენტით.",
+      "tags": [
+        "სანთელი",
+        "დეკორი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/khis-sasantle/800/800",
+          "publicId": "mock/khis-sasantle"
+        },
+        {
+          "url": "https://picsum.photos/seed/khis-sasantle-2/800/800",
+          "publicId": "mock/khis-sasantle-2"
+        }
+      ],
+      "price": 3500,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000020",
+      "shop": "64c000000000000000000006",
+      "category": "64b000000000000000000006",
+      "title": "ტყავის ჩანთა",
+      "slug": "tyavis-chanta",
+      "description": "ნატურალური ტყავის მხრის ჩანთა, ხელით ნაკერი.",
+      "tags": [
+        "ჩანთა"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tyavis-chanta/800/800",
+          "publicId": "mock/tyavis-chanta"
+        },
+        {
+          "url": "https://picsum.photos/seed/tyavis-chanta-2/800/800",
+          "publicId": "mock/tyavis-chanta-2"
+        }
+      ],
+      "price": 22000,
+      "stock": 4,
+      "options": [
+        {
+          "name": "ფერი",
+          "values": [
+            "ყავისფერი",
+            "შავი"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000017",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "ყავისფერი"
+          },
+          "price": 22000,
+          "stock": 2
+        },
+        {
+          "_id": "64e000000000000000000018",
+          "sku": null,
+          "optionValues": {
+            "ფერი": "შავი"
+          },
+          "price": 23000,
+          "stock": 2
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-12T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000021",
+      "shop": "64c000000000000000000006",
+      "category": "64b000000000000000000006",
+      "title": "ტყავის საფულე ინიციალებით",
+      "slug": "tyavis-safule",
+      "description": "კომპაქტური საფულე, შენი ინიციალების ამოტვიფრით.",
+      "tags": [
+        "საფულე",
+        "საჩუქარი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tyavis-safule/800/800",
+          "publicId": "mock/tyavis-safule"
+        },
+        {
+          "url": "https://picsum.photos/seed/tyavis-safule-2/800/800",
+          "publicId": "mock/tyavis-safule-2"
+        }
+      ],
+      "price": 7000,
+      "stock": null,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": true,
+        "label": "ინიციალები",
+        "maxLength": 3,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000022",
+      "shop": "64c000000000000000000006",
+      "category": "64b000000000000000000006",
+      "title": "ტყავის ქამარი",
+      "slug": "tyavis-qamari",
+      "description": "სქელი ტყავის ქამარი სპილენძის ბალთით.",
+      "tags": [
+        "ქამარი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/tyavis-qamari/800/800",
+          "publicId": "mock/tyavis-qamari"
+        },
+        {
+          "url": "https://picsum.photos/seed/tyavis-qamari-2/800/800",
+          "publicId": "mock/tyavis-qamari-2"
+        }
+      ],
+      "price": 9000,
+      "stock": 10,
+      "options": [
+        {
+          "name": "სიგრძე",
+          "values": [
+            "90 სმ",
+            "100 სმ",
+            "110 სმ"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "_id": "64e000000000000000000019",
+          "sku": null,
+          "optionValues": {
+            "სიგრძე": "90 სმ"
+          },
+          "price": 9000,
+          "stock": 4
+        },
+        {
+          "_id": "64e000000000000000000020",
+          "sku": null,
+          "optionValues": {
+            "სიგრძე": "100 სმ"
+          },
+          "price": 9000,
+          "stock": 4
+        },
+        {
+          "_id": "64e000000000000000000021",
+          "sku": null,
+          "optionValues": {
+            "სიგრძე": "110 სმ"
+          },
+          "price": 9500,
+          "stock": 4
+        }
+      ],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000023",
+      "shop": "64c000000000000000000007",
+      "category": "64b000000000000000000004",
+      "title": "ხელნაქსოვი ფარდაგი",
+      "slug": "khelnaqsovi-pardagi",
+      "description": "შალის ფარდაგი ძველი ქართული ორნამენტით, 150×100 სმ.",
+      "tags": [
+        "ფარდაგი",
+        "ინტერიერი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/khelnaqsovi-pardagi/800/800",
+          "publicId": "mock/khelnaqsovi-pardagi"
+        },
+        {
+          "url": "https://picsum.photos/seed/khelnaqsovi-pardagi-2/800/800",
+          "publicId": "mock/khelnaqsovi-pardagi-2"
+        }
+      ],
+      "price": 38000,
+      "stock": 1,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000024",
+      "shop": "64c000000000000000000007",
+      "category": "64b000000000000000000004",
+      "title": "ბალიშის პირი ორნამენტით",
+      "slug": "balishis-piri",
+      "description": "ნაქსოვი ბალიშის პირი, 45×45 სმ.",
+      "tags": [
+        "ბალიში",
+        "დეკორი"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/balishis-piri/800/800",
+          "publicId": "mock/balishis-piri"
+        },
+        {
+          "url": "https://picsum.photos/seed/balishis-piri-2/800/800",
+          "publicId": "mock/balishis-piri-2"
+        }
+      ],
+      "price": 4500,
+      "stock": 10,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 9,
+      "createdAt": "2026-12-16T00:00:00.000Z"
+    },
+    {
+      "_id": "64d000000000000000000025",
+      "shop": "64c000000000000000000007",
+      "category": "64b000000000000000000007",
+      "title": "ნაქსოვი კედლის ხალიჩა",
+      "slug": "naqsovi-kedlis-khalicha",
+      "description": "პატარა კედლის ხალიჩა მთის მოტივით.",
+      "tags": [
+        "კედელი",
+        "ხელოვნება"
+      ],
+      "images": [
+        {
+          "url": "https://picsum.photos/seed/naqsovi-kedlis-khalicha/800/800",
+          "publicId": "mock/naqsovi-kedlis-khalicha"
+        },
+        {
+          "url": "https://picsum.photos/seed/naqsovi-kedlis-khalicha-2/800/800",
+          "publicId": "mock/naqsovi-kedlis-khalicha-2"
+        }
+      ],
+      "price": 16000,
+      "stock": 2,
+      "options": [],
+      "variants": [],
+      "personalization": {
+        "enabled": false,
+        "label": null,
+        "maxLength": 100,
+        "required": false
+      },
+      "status": "active",
+      "salesCount": 0,
+      "createdAt": "2026-12-17T00:00:00.000Z"
+    }
+  ]
+}
