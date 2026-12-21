@@ -1,29 +1,26 @@
 /**
- * Loads src/data/data.json into MongoDB (upsert by _id, so it's safe to re-run).
+ * Creates the reference data the site needs: product categories and global
+ * settings (10% commission). Upserts by slug/key, so it's safe to re-run.
  * Usage: npm run seed   (reads MONGODB_URI from .env.local)
  */
 import { config } from "dotenv";
-import mongoose, { type Model } from "mongoose";
-import data from "../src/data/data.json";
+import mongoose from "mongoose";
 import { Category } from "../src/models/Category";
-import { Product } from "../src/models/Product";
 import { Settings } from "../src/models/Settings";
-import { Shop } from "../src/models/Shop";
-import { User } from "../src/models/User";
 
 config({ path: ".env.local" });
 config();
 
-async function upsertAll(model: Model<never>, docs: { _id: string }[]) {
-  await model.init(); // make sure indexes exist
-  if (docs.length === 0) return 0;
-  const res = await model.bulkWrite(
-    docs.map((doc) => ({
-      replaceOne: { filter: { _id: doc._id }, replacement: doc as never, upsert: true },
-    })),
-  );
-  return res.upsertedCount + res.modifiedCount;
-}
+const CATEGORIES = [
+  { name: "სამკაულები", slug: "jewelry" },
+  { name: "კერამიკა", slug: "ceramics" },
+  { name: "თექა", slug: "felt" },
+  { name: "ტექსტილი", slug: "textiles" },
+  { name: "ხის ნაკეთობები", slug: "wood" },
+  { name: "ტყავის ნაწარმი", slug: "leather" },
+  { name: "ხელოვნება", slug: "art" },
+  { name: "სახლი და დეკორი", slug: "home-decor" },
+];
 
 async function main() {
   const uri = process.env.MONGODB_URI;
@@ -33,13 +30,20 @@ async function main() {
   }
 
   await mongoose.connect(uri);
-  console.log(`Connected to ${mongoose.connection.name}`);
+  console.log(`Connected to database "${mongoose.connection.name}"`);
 
-  const m = (x: unknown) => x as Model<never>;
-  console.log("users      ", await upsertAll(m(User), data.users));
-  console.log("categories ", await upsertAll(m(Category), data.categories));
-  console.log("shops      ", await upsertAll(m(Shop), data.shops));
-  console.log("products   ", await upsertAll(m(Product), data.products));
+  await Category.init(); // make sure indexes exist
+  await Category.bulkWrite(
+    CATEGORIES.map((c, i) => ({
+      updateOne: {
+        filter: { slug: c.slug },
+        update: { $set: { name: c.name, order: i + 1 }, $setOnInsert: { slug: c.slug, parent: null, isActive: true } },
+        upsert: true,
+      },
+    })),
+  );
+  console.log(`categories  ${CATEGORIES.length} ok`);
+
   await Settings.updateOne(
     { key: "global" },
     { $setOnInsert: { key: "global", commissionRate: 0.1 } },

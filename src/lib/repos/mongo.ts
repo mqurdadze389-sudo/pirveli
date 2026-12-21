@@ -31,7 +31,6 @@ function toRecord(u: UserLike): UserRecord {
 
 /** MongoDB implementation. Caller must have awaited connectDB(). */
 export const mongoRepo: Repo = {
-  mode: "mongo",
 
   async findUserById(id) {
     const u = await User.findById(id).lean();

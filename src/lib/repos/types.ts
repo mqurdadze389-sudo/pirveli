@@ -2,9 +2,7 @@ import type { UserRole } from "@/models/User";
 import type { AuthTokenType } from "@/models/AuthToken";
 
 /**
- * Data access contract. Two implementations:
- *  - mongo: MongoDB via Mongoose (when MONGODB_URI is set)
- *  - memory: seeded from src/data/data.json, kept in memory (demo / local dev without a DB)
+ * Data access contract, implemented by ./mongo (MongoDB via Mongoose).
  */
 
 export type UserRecord = {
@@ -96,4 +94,4 @@ export interface CatalogRepo {
   getProduct(slug: string): Promise<ProductDetail | null>;
 }
 
-export type Repo = AuthRepo & CatalogRepo & { mode: "mongo" | "mock" };
+export type Repo = AuthRepo & CatalogRepo;

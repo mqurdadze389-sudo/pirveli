@@ -14,11 +14,6 @@ type MongooseCache = {
 const globalForMongoose = globalThis as unknown as { _mongoose?: MongooseCache };
 const cached: MongooseCache = (globalForMongoose._mongoose ??= { conn: null, promise: null });
 
-/** True when a MongoDB connection string is set (lets pages degrade gracefully in fresh setups). */
-export function isDbConfigured(): boolean {
-  return Boolean(process.env.MONGODB_URI?.trim());
-}
-
 export async function connectDB(): Promise<typeof mongoose> {
   if (cached.conn) return cached.conn;
 

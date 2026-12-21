@@ -11,7 +11,7 @@ export type HomeData = {
   categories: HomeCategoryTile[];
   products: HomeProduct[];
   makers: HomeMaker[];
-  mode: "mongo" | "mock" | "error";
+  mode: "ok" | "error";
 };
 
 /** Top-level categories (each with a cover photo from its newest item) + newest products. Deduped per request. */
@@ -31,7 +31,7 @@ export const getHomeData = cache(async (): Promise<HomeData> => {
       categories: categories.map((c, i) => ({ ...c, image: covers[i][0]?.image ?? null })),
       products,
       makers: groupByMaker(recent),
-      mode: repo.mode,
+      mode: "ok",
     };
   } catch (err) {
     console.error("[home] failed to load data:", err);
