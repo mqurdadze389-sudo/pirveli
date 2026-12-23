@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { env } from "@/lib/env";
+import { burstBlockMinutes } from "@/lib/burst-limit";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { sendEmail } from "@/lib/email/send";
 import { resetPasswordTemplate, verifyEmailTemplate } from "@/lib/email/templates";
@@ -20,6 +21,7 @@ import { consumeOneTimeToken, createOneTimeToken } from "./one-time-tokens";
 import { createSession, destroySession, getCurrentUser, revokeAllSessions } from "./session";
 
 const TOO_MANY = "ძალიან ბევრი მცდელობა. სცადე რამდენიმე წუთში.";
+const blockedFor = (minutes: number) => `ძალიან ბევრი მცდელობა. სცადე ${minutes} წუთში.`;
 const DB_DOWN = "სერვისი დროებით მიუწვდომელია. სცადე მოგვიანებით.";
 const GENERIC = "რაღაც შეცდა. სცადე თავიდან.";
 const EMAIL_TAKEN = "ეს ელფოსტა უკვე რეგისტრირებულია";
@@ -46,13 +48,18 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
   const raw = Object.fromEntries(formData) as Record<string, string>;
   const values = { name: raw.name ?? "", email: raw.email ?? "" };
 
+  const ip = await clientIp();
+  const blocked = burstBlockMinutes(`register:${ip}`);
+  if (blocked) return { error: blockedFor(blocked), values };
+
   const parsed = registerSchema.safeParse(raw);
   if (!parsed.success) return { fieldErrors: fieldErrorsOf(parsed.error), values };
 
   const repo = await repoOrError();
   if (typeof repo === "string") return { error: repo, values };
 
-  if (!(await rateLimit(`register:${await clientIp()}`, 5, 60 * 60))) {
+  // Looser than the burst limit, so an expired 15-minute block really lets the visitor back in.
+  if (!(await rateLimit(`register:${ip}`, 20, 60 * 60))) {
     return { error: TOO_MANY, values };
   }
 
@@ -86,6 +93,10 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   const raw = Object.fromEntries(formData) as Record<string, string>;
   const values = { email: raw.email ?? "" };
 
+  const ip = await clientIp();
+  const blocked = burstBlockMinutes(`login:${ip}`);
+  if (blocked) return { error: blockedFor(blocked), values };
+
   const parsed = loginSchema.safeParse(raw);
   if (!parsed.success) return { fieldErrors: fieldErrorsOf(parsed.error), values };
 
@@ -93,7 +104,6 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   if (typeof repo === "string") return { error: repo, values };
 
   const { email, password } = parsed.data;
-  const ip = await clientIp();
   const allowed =
     (await rateLimit(`login:ip:${ip}`, 30, 15 * 60)) &&
     (await rateLimit(`login:email:${email}`, 10, 15 * 60));

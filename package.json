@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
-    "check:google": "tsx --conditions=react-server scripts/check-google-signin.ts"
+    "check:google": "tsx --conditions=react-server scripts/check-google-signin.ts",
+    "check:limit": "tsx scripts/check-burst-limit.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
