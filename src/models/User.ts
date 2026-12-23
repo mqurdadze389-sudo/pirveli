@@ -18,9 +18,9 @@ const addressSchema = new Schema(
 const userSchema = new Schema(
   {
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    // Optional so Google-only accounts (added later) can exist without a password.
+    // Optional: Google-only accounts have no password.
     passwordHash: { type: String, select: false },
-    // Reserved for Google sign-in.
+    // Google account id (the ID token's `sub`); set once the user signs in with Google.
     googleId: { type: String, unique: true, sparse: true },
     name: { type: String, required: true, trim: true },
     phone: { type: String, trim: true },

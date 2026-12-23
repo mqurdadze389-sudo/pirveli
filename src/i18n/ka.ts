@@ -70,6 +70,12 @@ export const ka = {
     count: (n: number) => `${n} ნივთი`,
   },
   auth: {
+    google: "Google-ით გაგრძელება",
+    or: "ან",
+    errors: {
+      google: "Google-ით შესვლა ვერ მოხერხდა. სცადე თავიდან.",
+      banned: "ეს ანგარიში დაბლოკილია",
+    } as Record<string, string>,
     loginTitle: "შესვლა",
     loginSubtitle: "კეთილი იყოს შენი დაბრუნება",
     registerTitle: "რეგისტრაცია",

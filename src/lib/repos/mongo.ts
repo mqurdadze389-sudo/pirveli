@@ -56,6 +56,31 @@ export const mongoRepo: Repo = {
     }
   },
 
+  async findOrCreateGoogleUser({ googleId, email, name }) {
+    const known = await User.findOne({ googleId }).lean();
+    if (known) return toRecord(known);
+
+    const unlinked = { email, googleId: { $exists: false } };
+    const after = { returnDocument: "after", lean: true } as const;
+    const linked =
+      (await User.findOneAndUpdate({ ...unlinked, emailVerified: true }, { $set: { googleId } }, after)) ??
+      // Nobody proved they own this address, so whoever registered it may not be this person:
+      // drop the old password and sessions while linking.
+      (await User.findOneAndUpdate(
+        { ...unlinked, emailVerified: { $ne: true } },
+        { $set: { googleId, emailVerified: true, refreshTokens: [] }, $unset: { passwordHash: 1 } },
+        after,
+      ));
+    if (linked) return toRecord(linked);
+
+    try {
+      return toRecord((await User.create({ googleId, email, name, emailVerified: true })).toObject());
+    } catch (err) {
+      if ((err as { code?: number }).code === 11000) throw new DuplicateEmailError();
+      throw err;
+    }
+  },
+
   async updateUser(id, patch) {
     const u = await User.findOneAndUpdate(
       { _id: id, status: "active" },

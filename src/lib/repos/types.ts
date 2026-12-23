@@ -29,6 +29,11 @@ export interface AuthRepo {
   emailExists(email: string): Promise<boolean>;
   /** Throws DuplicateEmailError if the email is taken. */
   createUser(input: { name: string; email: string; passwordHash: string }): Promise<UserRecord>;
+  /**
+   * The user for a Google account whose email Google has verified: found by Google id,
+   * else linked to the account with that email, else created.
+   */
+  findOrCreateGoogleUser(input: { googleId: string; email: string; name: string }): Promise<UserRecord>;
   /** Updates an active user; returns null if not found or banned. */
   updateUser(id: string, patch: { passwordHash?: string; emailVerified?: boolean }): Promise<UserRecord | null>;
 
