@@ -27,7 +27,7 @@ function Result({ ok }: { ok: boolean }) {
   return (
     <div className="w-full max-w-md text-center">
       <Icon className={`mx-auto size-10 ${ok ? "text-emerald-600" : "text-destructive"}`} />
-      <h1 className="mt-4 text-xl font-semibold">{ok ? t.auth.verifyOkTitle : t.auth.verifyFailTitle}</h1>
+      <h1 className="mt-4 type-section">{ok ? t.auth.verifyOkTitle : t.auth.verifyFailTitle}</h1>
       <p className="mt-2 text-muted-foreground">{ok ? t.auth.verifyOkText : t.auth.verifyFailText}</p>
       <Link href="/account" className={buttonVariants({ className: "mt-6" })}>
         {t.auth.goToAccount}

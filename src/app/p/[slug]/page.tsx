@@ -1,18 +1,21 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { PackageIcon, SparklesIcon, TruckIcon } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { getRepo, type ProductDetail } from "@/lib/repos";
 import { formatPrice } from "@/lib/money";
+import { PageBreadcrumb } from "@/components/page-breadcrumb";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { Gallery } from "./gallery";
 
 export async function generateMetadata({ params }: PageProps<"/p/[slug]">): Promise<Metadata> {
+  await connection();
   const [{ slug }, repo] = await Promise.all([params, getRepo()]);
   const product = await repo.getProduct(slug);
   return product ? { title: product.title } : {};
@@ -36,33 +39,23 @@ async function ProductBody({ params }: Pick<PageProps<"/p/[slug]">, "params">) {
 
   return (
     <>
-      <nav aria-label="breadcrumb" className="text-sm text-muted-foreground">
-        <Link href="/" className="underline-offset-4 hover:text-foreground hover:underline">
-          {t.catalog.home}
-        </Link>
-        <span aria-hidden className="mx-2">
-          /
-        </span>
-        <Link href={`/c/${product.category.slug}`} className="underline-offset-4 hover:text-foreground hover:underline">
-          {product.category.name}
-        </Link>
-      </nav>
+      <PageBreadcrumb label={product.category.name} href={`/c/${product.category.slug}`} />
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-12">
+      <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
         <Gallery images={product.images} title={product.title} />
 
         {/* Details */}
         <div className="min-w-0 self-start">
-          <p className="text-sm font-medium text-olive">
+          <p className="font-medium text-olive">
             <span className="sr-only">{t.product.shop}: </span>
             {product.shop.name}
           </p>
-          <h1 className="mt-2 font-display text-4xl break-words sm:text-5xl">{product.title}</h1>
+          <h1 className="mt-2 type-section break-words">{product.title}</h1>
           <p className="mt-4 text-3xl font-semibold tabular-nums">{priceLabel(product)}</p>
           <StockNote product={product} />
 
           {product.options.length > 0 && (
-            <dl className="mt-6 grid gap-1.5 text-base">
+            <dl className="mt-7 grid gap-2">
               {product.options.map((o) => (
                 <div key={o.name}>
                   <dt className="inline font-medium">{o.name}: </dt>
@@ -87,27 +80,27 @@ async function ProductBody({ params }: Pick<PageProps<"/p/[slug]">, "params">) {
           {product.description && (
             <div className="mt-6">
               <h2 className="sr-only">{t.product.description}</h2>
-              <p className="max-w-prose text-base leading-relaxed whitespace-pre-line break-words text-foreground">
+              <p className="max-w-prose leading-relaxed whitespace-pre-line break-words text-foreground">
                 {product.description}
               </p>
             </div>
           )}
 
           {product.personalization.enabled && (
-            <p className="mt-6 flex items-start gap-2 rounded-2xl border border-border bg-card p-4 text-sm">
-              <SparklesIcon className="mt-0.5 size-4 shrink-0 text-olive" aria-hidden />
-              <span>
+            <Alert role="note" className="mt-7">
+              <SparklesIcon aria-hidden />
+              <AlertDescription>
                 {product.personalization.required ? t.product.personalizationRequired : t.product.personalization}
                 {product.personalization.label && `: ${product.personalization.label}`} (
                 {t.product.upTo(product.personalization.maxLength)})
-              </span>
-            </p>
+              </AlertDescription>
+            </Alert>
           )}
 
-          <div className="mt-6 grid gap-2">
+          <div className="mt-8 grid gap-3">
             <Button
               size="lg"
-              className="h-11 w-full rounded-full bg-olive text-sand-light hover:bg-olive-deep disabled:cursor-not-allowed disabled:opacity-45"
+              className="w-full"
               disabled
               aria-describedby="buying-soon"
             >
@@ -129,20 +122,24 @@ async function ProductBody({ params }: Pick<PageProps<"/p/[slug]">, "params">) {
             </p>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-border bg-card p-5 text-sm">
-            <p className="flex items-center gap-2 font-medium">
-              <TruckIcon className="size-4 text-olive" aria-hidden /> {t.product.shipping}
-            </p>
-            <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-1.5 tabular-nums">
-              <dt className="text-muted-foreground">{t.product.tbilisi}</dt>
-              <dd>{formatPrice(product.shop.shipping.tbilisi)}</dd>
-              <dt className="text-muted-foreground">{t.product.regions}</dt>
-              <dd>{formatPrice(product.shop.shipping.regions)}</dd>
-            </dl>
-            <p className="mt-3 flex items-center gap-2 text-muted-foreground">
-              <PackageIcon className="size-4" aria-hidden /> {t.product.processing(product.shop.shipping.processingDays)}
-            </p>
-          </div>
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3">
+                <TruckIcon className="size-6 text-olive" aria-hidden /> {t.product.shipping}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-base">
+              <dl className="grid grid-cols-[1fr_auto] gap-y-2.5 tabular-nums">
+                <dt className="text-muted-foreground">{t.product.tbilisi}</dt>
+                <dd>{formatPrice(product.shop.shipping.tbilisi)}</dd>
+                <dt className="text-muted-foreground">{t.product.regions}</dt>
+                <dd>{formatPrice(product.shop.shipping.regions)}</dd>
+              </dl>
+              <p className="mt-5 flex items-center gap-3 text-muted-foreground">
+                <PackageIcon className="size-5 shrink-0" aria-hidden /> {t.product.processing(product.shop.shipping.processingDays)}
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </>
@@ -174,7 +171,7 @@ function StockNote({ product }: { product: ProductDetail }) {
         : stock <= 3
           ? t.product.lowStock(stock)
           : t.product.inStock(stock);
-  return <p className={`mt-1 text-sm ${stock === 0 ? "text-destructive" : "text-muted-foreground"}`}>{text}</p>;
+  return <p className={`mt-2 ${stock === 0 ? "text-destructive" : "text-muted-foreground"}`}>{text}</p>;
 }
 
 /** A value is sold out when every variant carrying it has stock 0. */
@@ -185,13 +182,13 @@ function isValueSoldOut(p: ProductDetail, option: string, value: string): boolea
 
 function ProductSkeleton() {
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-12">
-      <Skeleton className="aspect-square w-full rounded-2xl bg-sand-deep" />
+    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
+      <Skeleton className="aspect-square w-full rounded-3xl" />
       <div className="grid content-start gap-3">
-        <Skeleton className="h-4 w-32 rounded-2xl bg-sand-deep" />
-        <Skeleton className="h-8 w-3/4 rounded-2xl bg-sand-deep" />
-        <Skeleton className="h-7 w-28 rounded-2xl bg-sand-deep" />
-        <Skeleton className="mt-6 h-11 w-full rounded-2xl bg-sand-deep" />
+        <Skeleton className="h-6 w-40" />
+        <Skeleton className="h-14 w-3/4" />
+        <Skeleton className="h-10 w-36" />
+        <Skeleton className="mt-6 h-14 w-full rounded-full" />
       </div>
     </div>
   );

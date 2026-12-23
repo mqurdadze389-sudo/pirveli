@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { siteConfig } from "@/config/site";
 import { t } from "@/i18n/ka";
+import { Separator } from "@/components/ui/separator";
 import { LogoMark } from "@/components/brand/logo-mark";
 
 const columns = [
@@ -29,17 +30,17 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 rounded-t-[2rem] bg-olive-deep text-sand-light">
-      <div className="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-28 rounded-t-[2rem] bg-olive-deep text-sand-light">
+      <div className="container-page grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <LogoMark className="size-12 [&_rect]:fill-olive" />
+          <LogoMark className="size-16 [&_rect]:fill-olive" />
           <p className="sr-only">{siteConfig.name}</p>
-          <p className="mt-3 text-sm text-sand-light/70">{t.footer.tagline}</p>
+          <p className="mt-4 max-w-xs text-sand-light/75">{t.footer.tagline}</p>
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <p className="author text-xs text-sand-light/70">{col.title}</p>
-            <ul className="mt-2 text-sm">
+            <p className="author text-sm text-sand-light/75">{col.title}</p>
+            <ul className="mt-2">
               {col.links.map((l) => (
                 <li key={l.href}>
                   <Link
@@ -54,8 +55,11 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="container-page border-t border-sand-light/15 py-4 text-xs text-sand-light/70">
-        © <CopyrightYear /> {siteConfig.name}. {t.footer.rights}
+      <div className="container-page text-sm text-sand-light/75">
+        <Separator className="bg-sand-light/15" />
+        <p className="py-6">
+          © <CopyrightYear /> {siteConfig.name}. {t.footer.rights}
+        </p>
       </div>
     </footer>
   );

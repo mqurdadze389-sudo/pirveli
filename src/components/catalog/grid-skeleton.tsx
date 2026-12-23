@@ -1,17 +1,19 @@
+import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PRODUCT_GRID } from "./product-grid";
 
 export function GridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+    <div className={PRODUCT_GRID}>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i}>
-          <Skeleton className="aspect-square w-full rounded-2xl bg-sand-deep" />
-          <div className="mt-3">
-            <Skeleton className="h-3 w-1/2 rounded-2xl bg-sand-deep" />
-            <Skeleton className="mt-1.5 h-4 w-3/4 rounded-2xl bg-sand-deep" />
-            <Skeleton className="mt-1.5 h-4 w-1/3 rounded-2xl bg-sand-deep" />
-          </div>
-        </div>
+        <Card key={i} size="sm" className="gap-0 py-0">
+          <Skeleton className="aspect-square w-full rounded-none" />
+          <CardContent className="grid gap-2.5 py-5">
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-6 w-1/3" />
+          </CardContent>
+        </Card>
       ))}
     </div>
   );

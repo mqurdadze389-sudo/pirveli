@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## UI: shadcn/ui only
+
+Build UI from the shadcn components in `src/components/ui`. Never use raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<label>`, `<table>`, `<dialog>` or `<hr>` outside that folder (ESLint enforces this), and don't hand-build cards, alerts, badges, avatars, breadcrumbs, skeletons or empty states from `<div>`s. If a component is missing, add it with `npx shadcn add <name>`. Links styled as buttons use `<Link className={buttonVariants(...)}>`.
+
+Sizes live in the components and in the type scale in `src/app/globals.css`. Change them there, not with per-page overrides. Text is never smaller than 14px, and tap targets are at least 44px.

@@ -1,50 +1,41 @@
 import Link from "next/link";
 import { formatPrice } from "@/lib/money";
 import { t } from "@/i18n/ka";
-import type { HomeProduct } from "@/lib/repos";
+import type { WishlistItem } from "@/lib/wishlist";
+import { Card, CardContent } from "@/components/ui/card";
 import { WishlistButton } from "@/components/wishlist/wishlist-button";
 
-/** Product tile: rounded image, then maker, title and price. */
-export function ProductCard({ product }: { product: HomeProduct }) {
+/** Product tile: image, then maker, title and price. */
+export function ProductCard({ product }: { product: WishlistItem & { hasVariants?: boolean } }) {
+  const { id, slug, title, price, image, shopName, hasVariants } = product;
   return (
-    <div className="group relative">
-      <Link
-        href={`/p/${product.slug}`}
-        className="block rounded-2xl focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-      >
-        <div className="aspect-square overflow-hidden rounded-2xl bg-sand-deep">
-          {product.image && (
+    <Card size="sm" className="group relative gap-0 py-0 transition-shadow hover:ring-olive has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
+      <Link href={`/p/${slug}`} className="block h-full outline-none">
+        <div className="aspect-square overflow-hidden bg-sand-deep">
+          {image && (
             // Plain <img> until Cloudinary + next/image loader lands in Phase 4.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={product.image} alt={product.title} loading="lazy" className="size-full object-cover" />
+            <img
+              src={image}
+              alt=""
+              loading="lazy"
+              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"
+            />
           )}
         </div>
-        <div className="mt-3 px-0.5">
-          {product.shopName && (
-            <p className="truncate text-xs font-medium text-olive">
-              {product.shopName}
-            </p>
-          )}
-          <p className="mt-0.5 line-clamp-2 text-sm text-foreground underline-offset-4 group-hover:underline">
-            {product.title}
+        <CardContent className="py-4 max-sm:px-4 sm:py-5">
+          {shopName && <p className="truncate text-xs text-olive sm:text-sm">{shopName}</p>}
+          <p className="mt-1 line-clamp-2 text-sm font-medium break-words underline-offset-4 group-hover:underline sm:text-base">{title}</p>
+          <p className="mt-2 text-lg font-semibold tabular-nums sm:text-xl">
+            {formatPrice(price)}
+            {hasVariants && <span className="text-sm font-normal text-muted-foreground">{t.common.from}</span>}
           </p>
-          <p className="mt-1 font-semibold tabular-nums">
-            {formatPrice(product.price)}
-            {product.hasVariants && <span className="font-normal text-muted-foreground">{t.common.from}</span>}
-          </p>
-        </div>
+        </CardContent>
       </Link>
       <WishlistButton
-        product={{
-          id: product.id,
-          slug: product.slug,
-          title: product.title,
-          price: product.price,
-          image: product.image,
-          shopName: product.shopName,
-        }}
-        className="absolute top-2 right-2"
+        product={{ id, slug, title, price, image, shopName }}
+        className="absolute top-3 right-3"
       />
-    </div>
+    </Card>
   );
 }

@@ -4,11 +4,42 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Segoe UI sized to Google Sans's Georgian widths and line box, so text doesn't jump when the web font arrives. */
+@font-face {
+  font-family: "Google Sans Fallback";
+  src: local("Segoe UI");
+  size-adjust: 98%;
+  ascent-override: 99%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
+}
+
+/* Type scale, one step larger than Tailwind's default: 14px is the floor, 16px is UI text, 18px is body. */
+@theme {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.875rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2.625rem;
+  --text-4xl--line-height: 1.1;
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.08;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-olive: var(--olive);
   --color-olive-deep: var(--olive-deep);
@@ -138,20 +169,29 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-base text-foreground;
   }
   html {
     @apply font-sans;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 /* Centered page container used across the site. */
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 80rem;
-  padding-inline: 1rem;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
   @media (width >= 40rem) {
-    padding-inline: 1.5rem;
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
   }
 }
 
@@ -162,14 +202,42 @@
   }
 }
 
-/* Display headings: modern sans, tight tracking. */
-@utility font-display {
+/*
+ * Type roles. Nearly every Georgian word has both ascenders and descenders (glyphs fill 98% of the em),
+ * so headings need more leading and less negative tracking than Latin ones.
+ */
+@utility type-hero {
+  font-size: clamp(2.75rem, 1.5rem + 5.5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.16;
+  /* Beside the animation: sized so the headline keeps its four lines. */
+  @media (width >= 64rem) {
+    font-size: clamp(3.5rem, 0.5rem + 5.1vw, 5.25rem);
+  }
+}
+/* Page title (h1). */
+@utility type-title {
+  font-size: clamp(2.5rem, 2.1rem + 1.7vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+/* Section title (h2), and h1 inside a card or narrow column. */
+@utility type-section {
+  font-size: clamp(2rem, 1.75rem + 1.1vw, 2.75rem);
   font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  letter-spacing: -0.005em;
+  line-height: 1.22;
+}
+/* Intro paragraph under a title. 36em is about 65 Georgian characters. */
+@utility type-lead {
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  line-height: 1.5;
+  max-width: 36em;
 }
 
-/* Small maker label above product titles. */
+/* Small group label: menu and footer column heads. */
 @utility author {
   font-weight: 500;
   letter-spacing: 0.01em;

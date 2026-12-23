@@ -488,7 +488,7 @@ export function HeroDots() {
 
   const form = FORMS[formIndex];
   return (
-    <div className="mx-auto w-full max-w-md lg:max-w-none">
+    <div className="mx-auto w-full max-w-lg lg:max-w-none">
       <div className="relative">
         {/* Soft glow in the form's main colour, crossfading between crafts. */}
         <div

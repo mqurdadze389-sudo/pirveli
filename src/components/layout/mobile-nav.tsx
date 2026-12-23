@@ -24,12 +24,12 @@ const mainLinks = [
   { href: "/cart", label: t.common.cart },
 ];
 
-const menuButtonClass = "size-11 rounded-full text-foreground hover:bg-sand-deep lg:hidden";
+const menuButtonClass = "lg:hidden";
 
 export function MobileNavFallback() {
   return (
     <Button variant="ghost" size="icon-lg" className={menuButtonClass} aria-label={t.common.menu} disabled>
-      <MenuIcon className="size-5" />
+      <MenuIcon />
     </Button>
   );
 }
@@ -54,8 +54,8 @@ export function MobileNav({
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-11 items-center rounded-lg px-2 hover:bg-sand-deep",
-              active && "bg-sand-deep font-bold text-olive",
+              "flex min-h-12 items-center rounded-xl px-3 text-base outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring",
+              active && "bg-muted font-semibold text-olive",
             )}
           />
         }
@@ -70,24 +70,24 @@ export function MobileNav({
       <SheetTrigger
         render={<Button variant="ghost" size="icon-lg" className={menuButtonClass} aria-label={t.common.menu} />}
       >
-        <MenuIcon className="size-5" />
+        <MenuIcon />
       </SheetTrigger>
       <SheetContent side="left" className="overflow-y-auto border-r border-border bg-sand-light shadow-none">
         <SheetHeader>
           <SheetTitle>{t.common.menu}</SheetTitle>
         </SheetHeader>
 
-        <div className="flex flex-col gap-6 px-4 pb-6">
+        <div className="flex flex-col gap-7 px-5 pb-8">
           {user ? (
             <div className="flex flex-col">
-              <p className="truncate px-2 font-medium">{user.name}</p>
+              <p className="truncate px-3 text-lg font-semibold">{user.name}</p>
               {navLink("/account", t.common.account)}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2">
               <SheetClose
                 nativeButton={false}
-                render={<Link href="/login" className={buttonVariants({ className: "h-11 rounded-full bg-olive text-sand-light hover:bg-olive-deep" })} />}
+                render={<Link href="/login" className={buttonVariants({ className: "h-12" })} />}
               >
                 {t.common.login}
               </SheetClose>
@@ -98,7 +98,7 @@ export function MobileNav({
                     href="/register"
                     className={buttonVariants({
                       variant: "outline",
-                      className: "h-11 rounded-full border border-border! bg-card hover:bg-sand-deep",
+                      className: "h-12",
                     })}
                   />
                 }
@@ -111,23 +111,20 @@ export function MobileNav({
           <nav className="flex flex-col">{mainLinks.map((l) => navLink(l.href, l.label))}</nav>
 
           <section className="flex flex-col">
-            <h2 className="author mx-2 mb-1 text-xs text-muted-foreground">{t.nav.categories}</h2>
+            <h2 className="author mx-3 mb-1 text-sm text-muted-foreground">{t.nav.categories}</h2>
             {categories.map((c) => navLink(`/c/${c.slug}`, c.name))}
           </section>
 
           <section className="flex flex-col">
-            <h2 className="author mx-2 mb-1 text-xs text-muted-foreground">{t.nav.forMakers}</h2>
+            <h2 className="author mx-3 mb-1 text-sm text-muted-foreground">{t.nav.forMakers}</h2>
             {navLink("/sell", t.nav.openShop)}
           </section>
 
           {user && (
             <form action={logoutAction}>
-              <button
-                type="submit"
-                className="flex min-h-11 w-full items-center rounded-lg px-2 text-left hover:bg-sand-deep"
-              >
+              <Button type="submit" variant="outline" className="h-12 w-full">
                 {t.common.logout}
-              </button>
+              </Button>
             </form>
           )}
         </div>

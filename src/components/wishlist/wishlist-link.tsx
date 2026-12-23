@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { HeartIcon } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { t } from "@/i18n/ka";
 import { useWishlist } from "@/lib/wishlist";
@@ -15,16 +16,13 @@ export function WishlistLink() {
     <Link
       href="/wishlist"
       aria-label={count > 0 ? `${t.wishlist.title} (${t.wishlist.count(count)})` : t.wishlist.title}
-      className={buttonVariants({ variant: "ghost", size: "icon-lg", className: "relative size-11 rounded-full text-foreground hover:bg-sand-deep lg:size-9" })}
+      className={buttonVariants({ variant: "ghost", size: "icon-lg", className: "relative" })}
     >
-      <HeartIcon className="size-5" aria-hidden />
+      <HeartIcon aria-hidden />
       {count > 0 && (
-        <span
-          aria-hidden
-          className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-olive px-1 text-[11px] font-bold text-sand-light tabular-nums"
-        >
+        <Badge aria-hidden className="absolute -top-1 -right-1 h-6 min-w-6 px-1.5 font-bold tabular-nums">
           {count}
-        </span>
+        </Badge>
       )}
     </Link>
   );

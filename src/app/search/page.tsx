@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import { XIcon } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { getRepo } from "@/lib/repos";
 import { firstParam } from "@/lib/search-params";
@@ -9,6 +10,9 @@ import { CategoryChips } from "@/components/catalog/category-chips";
 import { GridSkeleton } from "@/components/catalog/grid-skeleton";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { SortLinks, parseSort } from "@/components/catalog/sort-links";
+import { buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: t.catalog.allProducts };
@@ -30,7 +34,7 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
       <Suspense
         fallback={
           <>
-            <Skeleton className="h-12 w-full max-w-md rounded-full bg-sand-deep" />
+            <Skeleton className="h-14 w-full max-w-lg" />
             <div className="mt-8">
               <GridSkeleton />
             </div>
@@ -70,7 +74,7 @@ async function SearchBody({ searchParams }: Pick<PageProps<"/search">, "searchPa
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-4xl break-words sm:text-5xl">
+        <h1 className="type-title break-words">
           {q ? (
             <>
               {t.catalog.resultsFor} „{q}“
@@ -79,10 +83,10 @@ async function SearchBody({ searchParams }: Pick<PageProps<"/search">, "searchPa
             (category ? category.name : maxGel ? t.catalog.upTo(maxGel) : t.catalog.allProducts)
           )}
         </h1>
-        <p className="text-sm text-muted-foreground tabular-nums">{t.catalog.count(products.length)}</p>
+        <p className="text-muted-foreground tabular-nums">{t.catalog.count(products.length)}</p>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-8">
         <CategoryChips
           categories={categories}
           activeSlug={category?.slug}
@@ -96,12 +100,10 @@ async function SearchBody({ searchParams }: Pick<PageProps<"/search">, "searchPa
             <li key={f.href}>
               <Link
                 href={f.href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-olive-soft/50 px-4 text-sm transition-colors hover:bg-olive-soft focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                className={buttonVariants({ variant: "secondary" })}
               >
                 {f.label}
-                <span aria-hidden className="text-lg leading-none text-olive">
-                  ×
-                </span>
+                <XIcon aria-hidden />
                 <span className="sr-only">(ფილტრის მოხსნა)</span>
               </Link>
             </li>
@@ -111,33 +113,37 @@ async function SearchBody({ searchParams }: Pick<PageProps<"/search">, "searchPa
 
       {products.length > 0 ? (
         <>
-          <div className="mt-6">
+          <div className="mt-8">
             <SortLinks basePath="/search" current={sort} params={{ q, max: maxGel?.toString(), category: category?.slug }} />
           </div>
-          <div className="mt-4">
+          <div className="mt-6">
             <ProductGrid products={products} />
           </div>
         </>
       ) : (
-        <div className="mt-10 rounded-2xl border border-border bg-card p-8 text-center">
-          <p className="font-medium">{t.catalog.emptySearch}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t.catalog.emptySearchHint}</p>
-          {(q || category || maxGel) && (
-            <div className="mt-3 flex flex-wrap justify-center gap-x-6 text-sm">
-              {category && (
-                <Link
-                  href={searchHref({ ...current, category: undefined })}
-                  className="inline-flex min-h-11 items-center underline underline-offset-4"
-                >
-                  ყველა კატეგორიაში ძებნა
+        <Card className="mt-10 py-0">
+          <Empty>
+            <EmptyHeader>
+              <EmptyTitle>{t.catalog.emptySearch}</EmptyTitle>
+              <EmptyDescription>{t.catalog.emptySearchHint}</EmptyDescription>
+            </EmptyHeader>
+            {(q || category || maxGel) && (
+              <EmptyContent className="max-w-none flex-row flex-wrap justify-center">
+                {category && (
+                  <Link
+                    href={searchHref({ ...current, category: undefined })}
+                    className={buttonVariants({ variant: "outline" })}
+                  >
+                    ყველა კატეგორიაში ძებნა
+                  </Link>
+                )}
+                <Link href="/search" className={buttonVariants({ variant: "outline" })}>
+                  ფილტრების გასუფთავება
                 </Link>
-              )}
-              <Link href="/search" className="inline-flex min-h-11 items-center underline underline-offset-4">
-                ფილტრების გასუფთავება
-              </Link>
-            </div>
-          )}
-        </div>
+              </EmptyContent>
+            )}
+          </Empty>
+        </Card>
       )}
     </>
   );

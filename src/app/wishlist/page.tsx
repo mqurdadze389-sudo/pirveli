@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: t.wishlist.title };
 export default function WishlistPage() {
   return (
     <div className="container-page py-8">
-      <h1 className="font-display text-4xl leading-none sm:text-5xl">
+      <h1 className="type-title">
         {t.wishlist.title}
       </h1>
-      <div className="mt-6">
+      <div className="mt-8">
         <WishlistGrid />
       </div>
     </div>

@@ -10,6 +10,9 @@ const sans = Google_Sans({
   variable: "--font-sans",
   subsets: ["georgian", "latin"],
   display: "swap",
+  // Next has no metrics for Google Sans; the matched fallback face is in globals.css.
+  adjustFontFallback: false,
+  fallback: ["Google Sans Fallback", "Segoe UI", "Noto Sans Georgian", "system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {

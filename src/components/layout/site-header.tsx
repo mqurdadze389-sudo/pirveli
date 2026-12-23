@@ -13,16 +13,16 @@ import { LogoMark } from "@/components/brand/logo-mark";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur">
-      <div className="container-page flex h-14 items-center gap-2 lg:h-16 lg:gap-4">
+      <div className="container-page flex h-18 items-center gap-2 lg:h-24 lg:gap-6">
         <Suspense fallback={<MobileNavFallback />}>
           <MobileNavLoader />
         </Suspense>
 
-        <Link href="/" aria-label={siteConfig.name} className="flex size-11 items-center justify-center rounded-xl">
-          <LogoMark />
+        <Link href="/" aria-label={siteConfig.name} className="flex items-center justify-center rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring">
+          <LogoMark className="size-11 lg:size-14" />
         </Link>
 
-        <div className="mx-auto hidden max-w-2xl flex-1 lg:block">
+        <div className="mx-auto hidden max-w-3xl flex-1 lg:block">
           <Suspense fallback={<SearchForm />}>
             <DesktopSearch />
           </Suspense>
@@ -41,15 +41,14 @@ export function SiteHeader() {
             className={buttonVariants({
               variant: "ghost",
               size: "icon-lg",
-              className: "size-11 rounded-full text-foreground hover:bg-sand-deep lg:size-9",
             })}
           >
-            <ShoppingBagIcon className="size-5" />
+            <ShoppingBagIcon />
           </Link>
         </nav>
       </div>
 
-      <div className="container-page pb-3 lg:hidden">
+      <div className="container-page pb-4 lg:hidden">
         <SearchForm />
       </div>
     </header>

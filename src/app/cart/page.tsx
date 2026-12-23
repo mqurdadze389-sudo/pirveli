@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ShoppingBagIcon } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
 export const metadata: Metadata = { title: t.cart.title };
 
@@ -10,17 +12,25 @@ export const metadata: Metadata = { title: t.cart.title };
 export default function CartPage() {
   return (
     <div className="container-page py-8">
-      <h1 className="font-display text-4xl leading-none sm:text-5xl">
+      <h1 className="type-title">
         {t.cart.title}
       </h1>
-      <div className="mt-8 rounded-2xl border border-border bg-card p-10 text-center">
-        <ShoppingBagIcon aria-hidden="true" className="mx-auto size-10 text-olive" />
-        <p className="mt-4 font-medium">{t.cart.empty}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{t.cart.soon}</p>
-        <Link href="/search" className={buttonVariants({ size: "lg", className: "mt-6 h-11 rounded-full bg-olive px-5 text-sand-light hover:bg-olive-deep" })}>
-          {t.cart.browse}
-        </Link>
-      </div>
+      <Card className="mt-8 py-0">
+        <Empty>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <ShoppingBagIcon aria-hidden />
+            </EmptyMedia>
+            <EmptyTitle>{t.cart.empty}</EmptyTitle>
+            <EmptyDescription>{t.cart.soon}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Link href="/search" className={buttonVariants({ size: "lg" })}>
+              {t.cart.browse}
+            </Link>
+          </EmptyContent>
+        </Empty>
+      </Card>
     </div>
   );
 }

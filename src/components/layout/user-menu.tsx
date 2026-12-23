@@ -13,9 +13,9 @@ export async function UserMenu() {
       <Link
         href="/login"
         aria-label={t.common.login}
-        className={buttonVariants({ variant: "ghost", size: "icon-lg", className: "rounded-full text-foreground hover:bg-sand-deep" })}
+        className={buttonVariants({ variant: "ghost", size: "icon-lg" })}
       >
-        <UserIcon className="size-5" />
+        <UserIcon />
       </Link>
     );
   }
@@ -23,5 +23,5 @@ export async function UserMenu() {
 }
 
 export function UserMenuFallback() {
-  return <span className="inline-block size-9" aria-hidden />;
+  return <span className="inline-block size-12" aria-hidden />;
 }

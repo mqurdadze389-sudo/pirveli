@@ -2,10 +2,20 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
+  AmphoraIcon,
   ArrowRightIcon,
   BadgeCheckIcon,
   CreditCardIcon,
+  FeatherIcon,
+  GemIcon,
+  HandbagIcon,
+  LampIcon,
+  PaletteIcon,
+  ShapesIcon,
+  SpoolIcon,
+  TreePineIcon,
   TruckIcon,
+  type LucideIcon,
 } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { HeroActions, HeroTitle } from "@/components/hero/hero-copy";
@@ -15,42 +25,55 @@ import { ProductGrid } from "@/components/catalog/product-grid";
 import { getHomeData, type HomeData, type HomeMaker } from "@/lib/queries/home";
 import { ScrollRow } from "@/components/catalog/scroll-row";
 import { formatPrice } from "@/lib/money";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const TRUST_ICONS = [BadgeCheckIcon, CreditCardIcon, TruckIcon];
 const GIFT_BUDGETS = [50, 100, 200];
+/** By category slug (scripts/seed.ts); categories added later fall back to ShapesIcon. */
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  jewelry: GemIcon,
+  ceramics: AmphoraIcon,
+  felt: FeatherIcon,
+  textiles: SpoolIcon,
+  wood: TreePineIcon,
+  leather: HandbagIcon,
+  art: PaletteIcon,
+  "home-decor": LampIcon,
+};
 
 export default function HomePage() {
   return (
     <>
       {/* Hero: calm headline beside a dot field that reassembles into craft forms. */}
-      <section className="container-page grid items-center gap-10 pt-10 pb-6 sm:pt-14 lg:grid-cols-[1fr_minmax(0,24rem)] lg:gap-12 xl:grid-cols-[1fr_minmax(0,28rem)] xl:gap-20 lg:pt-12">
+      <section className="container-page grid items-center gap-10 pt-10 pb-8 sm:pt-14 lg:grid-cols-[1fr_minmax(0,26rem)] lg:gap-10 xl:grid-cols-[1fr_minmax(0,34rem)] xl:gap-16">
         <div>
           <HeroTitle />
-          <p className="mt-6 max-w-lg text-muted-foreground sm:text-lg">{t.home.heroSubtitle}</p>
-          <HeroActions className="mt-9" />
+          <p className="mt-6 type-lead text-muted-foreground">{t.home.heroSubtitle}</p>
+          <HeroActions className="mt-10" />
         </div>
         <HeroDots />
       </section>
 
       {/* Why buy here: true statements from the product spec. */}
-      <section className="container-page mt-6">
-        <ul className="grid gap-3 sm:grid-cols-3">
+      <section className="container-page mt-8">
+        <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
           {t.home.trust.map((item, i) => {
             const Icon = TRUST_ICONS[i];
             return (
-              <li
-                key={item.title}
-                className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4"
-              >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-olive-soft/60 text-olive-deep">
-                  <Icon className="size-4" aria-hidden />
-                </span>
-                <p className="text-sm text-pretty">
-                  <span className="font-medium">{item.title}</span>
-                  <span className="block text-muted-foreground max-sm:hidden">
-                    {item.text}
-                  </span>
-                </p>
+              <li key={item.title} className="grid">
+                <Card>
+                  <CardHeader className="max-md:grid-cols-[auto_1fr] max-md:gap-x-5">
+                    <span className="flex size-14 items-center justify-center rounded-full bg-olive-soft/60 text-olive-deep max-md:row-span-2 md:mb-3 md:size-16">
+                      <Icon className="size-7" aria-hidden />
+                    </span>
+                    <CardTitle className="text-pretty max-md:text-lg">{item.title}</CardTitle>
+                    <CardDescription className="text-pretty md:text-base">{item.text}</CardDescription>
+                  </CardHeader>
+                </Card>
               </li>
             );
           })}
@@ -62,14 +85,17 @@ export default function HomePage() {
       </Suspense>
 
       {/* Gifts by budget */}
-      <section className="container-page mt-20">
+      <section className="container-page mt-24 lg:mt-32">
         <SectionTitle>{t.home.giftsTitle}</SectionTitle>
-        <ul className="mt-5 grid grid-cols-3 gap-3">
+        <ul className="mt-7 grid gap-4 sm:grid-cols-3 lg:gap-6">
           {GIFT_BUDGETS.map((gel) => (
             <li key={gel}>
               <Link
                 href={`/search?max=${gel}`}
-                className="flex min-h-20 items-center justify-center rounded-2xl border border-border bg-card px-2 text-center font-medium tabular-nums transition-colors hover:border-olive hover:bg-olive hover:text-sand-light sm:min-h-24 sm:text-lg"
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "h-24 w-full rounded-3xl text-2xl font-semibold tabular-nums hover:border-olive hover:bg-olive hover:text-sand-light sm:h-40 lg:text-3xl",
+                })}
               >
                 {t.home.giftsUnder(gel)}
               </Link>
@@ -79,30 +105,32 @@ export default function HomePage() {
       </section>
 
       {/* For makers: the single seller pitch on the buyer page. */}
-      <section className="container-page mt-20">
-        <div className="flex flex-col items-start gap-5 rounded-[2rem] bg-olive-soft/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-          <div>
-            <h2 className="font-display text-3xl text-olive-deep sm:text-4xl">
-              {t.home.makerTitle}
-            </h2>
-            <p className="mt-2 max-w-xl text-olive-deep/80">
-              {t.home.makerText}
-            </p>
-          </div>
-          <Link
-            href="/sell"
-            className="inline-flex h-12 shrink-0 items-center rounded-full bg-olive-deep px-6 font-medium text-sand-light transition-colors hover:bg-olive"
-          >
-            {t.home.makerCta}
-          </Link>
-        </div>
+      <section className="container-page mt-24 lg:mt-32">
+        <Card className="bg-olive-soft/60 ring-0 sm:[--card-spacing:--spacing(14)]">
+          <CardContent className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="type-section text-olive-deep">
+                {t.home.makerTitle}
+              </h2>
+              <p className="mt-3 type-lead text-olive-deep/85">
+                {t.home.makerText}
+              </p>
+            </div>
+            <Link
+              href="/sell"
+              className={buttonVariants({ size: "lg" })}
+            >
+              {t.home.makerCta}
+            </Link>
+          </CardContent>
+        </Card>
       </section>
     </>
   );
 }
 
 function SectionTitle({ children }: { children: string }) {
-  return <h2 className="font-display text-2xl sm:text-3xl">{children}</h2>;
+  return <h2 className="type-section">{children}</h2>;
 }
 
 async function HomeCatalog() {
@@ -114,41 +142,43 @@ async function HomeCatalog() {
     <>
       {data.mode === "error" && process.env.NODE_ENV !== "production" && (
         <div className="container-page mt-6">
-          <p className="rounded-xl border border-destructive/40 p-3 text-sm">
-            Database not reachable. Check <code>MONGODB_URI</code> in{" "}
-            <code>.env.local</code> and <code>/api/health</code>.
-          </p>
+          <Alert variant="destructive">
+            <AlertDescription>
+              Database not reachable. Check <code>MONGODB_URI</code> in <code>.env.local</code> and{" "}
+              <code>/api/health</code>.
+            </AlertDescription>
+          </Alert>
         </div>
       )}
       <CategoryTiles categories={data.categories} />
 
-      <section className="container-page mt-20">
-        <div className="flex items-end justify-between gap-4">
+      <section className="container-page mt-24 lg:mt-32">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
           <SectionTitle>{t.home.newArrivals}</SectionTitle>
           <Link
             href="/search"
-            className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium whitespace-nowrap text-olive underline-offset-4 hover:underline"
+            className={buttonVariants({ variant: "link", className: "px-0 text-base" })}
           >
             {t.common.seeAll}
-            <ArrowRightIcon className="size-4" aria-hidden />
+            <ArrowRightIcon aria-hidden />
           </Link>
         </div>
         {data.products.length > 0 ? (
-          <div className="mt-6">
+          <div className="mt-7">
             <ProductGrid products={data.products} />
           </div>
         ) : (
-          <p className="mt-4 text-muted-foreground">{t.home.emptyProducts}</p>
+          <p className="mt-5 text-lg text-muted-foreground">{t.home.emptyProducts}</p>
         )}
       </section>
 
       {data.makers.length > 0 && (
-        <div id="makers" className="container-page mt-20 scroll-mt-24">
+        <div id="makers" className="container-page mt-24 lg:mt-32 scroll-mt-32">
           <ScrollRow title={t.home.makersTitle}>
             {data.makers.map((m) => (
               <li
                 key={m.shopName}
-                className="w-[85%] shrink-0 snap-start sm:w-[26rem]"
+                className="grid w-[88%] shrink-0 snap-start sm:w-[34rem]"
               >
                 <MakerCard maker={m} />
               </li>
@@ -162,82 +192,73 @@ async function HomeCatalog() {
 
 function MakerCard({ maker }: { maker: HomeMaker }) {
   return (
-    <div className="h-full rounded-3xl border border-border bg-card p-4 sm:p-5">
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-olive-deep text-lg font-semibold text-sand-light"
-        >
-          {maker.shopName.charAt(0)}
-        </span>
-        <div className="min-w-0">
-          <h3 className="truncate font-display text-lg">{maker.shopName}</h3>
-          <p className="text-sm text-muted-foreground">
-            {t.home.makerPieces(maker.count)}
-          </p>
+    <Card>
+      <CardContent>
+        <div className="flex items-center gap-4">
+          <Avatar size="lg" aria-hidden>
+            <AvatarFallback>{maker.shopName.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <div className="min-w-0">
+            <h3 className="truncate text-xl leading-snug font-semibold">{maker.shopName}</h3>
+            <p className="text-muted-foreground">
+              {t.home.makerPieces(maker.count)}
+            </p>
+          </div>
         </div>
-      </div>
-      <ul className="mt-4 grid grid-cols-3 gap-3">
-        {maker.items.map((p) => (
-          <li key={p.id} className="min-w-0">
-            <Link href={`/p/${p.slug}`} className="group block">
-              <div className="aspect-[4/5] overflow-hidden rounded-xl bg-sand-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={p.image!}
-                  alt={p.title}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p className="mt-2 truncate text-xs group-hover:underline group-hover:underline-offset-4 sm:text-sm">
-                {p.title}
-              </p>
-              <p className="text-xs font-medium tabular-nums sm:text-sm">
-                {formatPrice(p.price)}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+        <ul className="mt-6 grid grid-cols-3 gap-3 sm:gap-4">
+          {maker.items.map((p) => (
+            <li key={p.id} className="min-w-0">
+              <Link href={`/p/${p.slug}`} className="group block">
+                <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-sand-deep">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.image!}
+                    alt={p.title}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-3 truncate text-sm group-hover:underline group-hover:underline-offset-4">
+                  {p.title}
+                </p>
+                <p className="text-sm font-semibold tabular-nums sm:text-base">
+                  {formatPrice(p.price)}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }
 
 function CategoryTiles({ categories }: { categories: HomeData["categories"] }) {
   if (categories.length === 0) return null;
   return (
-    <section id="categories" className="container-page mt-16 scroll-mt-24">
+    <section id="categories" className="container-page mt-24 scroll-mt-32">
       <SectionTitle>{t.home.categoriesTitle}</SectionTitle>
-      {/* Horizontal swipe on phones, grid from sm up. */}
-      <ul className="-mx-4 mt-5 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8">
-        {categories.map((c) => (
-          <li key={c.id} className="w-28 shrink-0 snap-start sm:w-auto">
-            <Link href={`/c/${c.slug}`} className="group block">
-              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-sand-deep">
-                {c.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={c.image}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                ) : (
-                  <span
-                    aria-hidden
-                    className="font-display text-3xl text-olive"
-                  >
-                    {c.name.charAt(0)}
-                  </span>
-                )}
-              </div>
-              <p className="mt-2 text-center text-sm group-hover:text-olive">
-                {c.name}
-              </p>
-            </Link>
-          </li>
-        ))}
+      <ul className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+        {categories.map((c) => {
+          const Icon = CATEGORY_ICONS[c.slug] ?? ShapesIcon;
+          return (
+            <li key={c.id} className="grid">
+              <Link href={`/c/${c.slug}`} className="group grid rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-ring">
+                <Card size="sm" className="transition-colors group-hover:bg-olive group-hover:text-sand-light sm:[--card-spacing:--spacing(7)]">
+                  <CardContent className="flex h-full flex-col justify-between gap-8 sm:gap-12">
+                    {c.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.image} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+                    ) : (
+                      <Icon className="size-10 text-olive transition-colors group-hover:text-sand-light sm:size-14" strokeWidth={1.4} aria-hidden />
+                    )}
+                    <span className="text-base font-semibold break-words sm:text-xl">{c.name}</span>
+                  </CardContent>
+                </Card>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -245,15 +266,15 @@ function CategoryTiles({ categories }: { categories: HomeData["categories"] }) {
 
 function CatalogSkeleton() {
   return (
-    <div className="container-page mt-16 overflow-hidden">
-      <div className="h-8 w-56 rounded-full bg-sand-deep" />
-      <div className="mt-5 flex gap-3 overflow-hidden">
+    <div className="container-page mt-24">
+      <Skeleton className="h-10 w-72" />
+      <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
         {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="size-28 shrink-0 rounded-2xl bg-sand-deep" />
+          <Skeleton key={i} className="h-40 rounded-3xl sm:h-48" />
         ))}
       </div>
-      <div className="mt-20 h-8 w-56 rounded-full bg-sand-deep" />
-      <div className="mt-6">
+      <Skeleton className="mt-24 h-10 w-72 lg:mt-32" />
+      <div className="mt-7">
         <GridSkeleton />
       </div>
     </div>

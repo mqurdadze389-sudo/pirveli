@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { t } from "@/i18n/ka";
 
 export const metadata: Metadata = { title: t.sell.title };
@@ -8,35 +10,36 @@ export const metadata: Metadata = { title: t.sell.title };
 export default function SellPage() {
   return (
     <div className="container-page py-10 sm:py-14">
-      <h1 className="font-display text-4xl leading-none sm:text-5xl">
+      <h1 className="type-title">
         {t.sell.title}
       </h1>
-      <p className="mt-4 max-w-prose text-foreground">{t.sell.intro}</p>
+      <p className="mt-4 type-lead text-muted-foreground">{t.sell.intro}</p>
 
-      <h2 className="mt-12 font-display text-2xl leading-none sm:text-3xl">
+      <h2 className="mt-12 type-section">
         {t.sell.stepsTitle}
       </h2>
-      <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ol className="mt-7 grid gap-5 sm:grid-cols-2">
         {t.sell.steps.map((step, i) => (
-          <li key={step} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
-            <span
-              aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-olive-soft font-display text-lg leading-none text-olive-deep tabular-nums"
-            >
-              {i + 1}
-            </span>
-            <span className="pt-1.5">{step}</span>
+          <li key={step} className="grid">
+            <Card>
+              <CardContent className="flex items-center gap-5 text-lg">
+                <Avatar size="lg" aria-hidden>
+                  <AvatarFallback className="bg-olive-soft text-olive-deep tabular-nums">{i + 1}</AvatarFallback>
+                </Avatar>
+                {step}
+              </CardContent>
+            </Card>
           </li>
         ))}
       </ol>
 
-      <p className="mt-6 text-sm text-muted-foreground">{t.sell.formSoon}</p>
+      <p className="mt-7 text-muted-foreground">{t.sell.formSoon}</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link href="/register" className={buttonVariants({ size: "lg", className: "h-11 rounded-full bg-olive px-5 text-sand-light hover:bg-olive-deep" })}>
+        <Link href="/register" className={buttonVariants({ size: "lg" })}>
           {t.sell.ctaRegister}
         </Link>
-        <p className="text-sm">
+        <p>
           {t.auth.haveAccount}{" "}
           <Link href="/login?next=/account" className="underline underline-offset-4">
             {t.auth.loginTitle}

@@ -1,57 +1,64 @@
-import { ChevronDownIcon, SearchIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 
 type Category = { id: string | number; name: string; slug: string };
 
 /**
- * Header search (GET /search). With `categories` it shows a category picker at the
+ * Site search (GET /search). With `categories` it shows a category picker at the
  * left end of the field, so a search can be limited to one category.
  */
 export function SearchForm({ categories, className }: { categories?: Category[]; className?: string }) {
+  const options = [
+    { value: "", label: t.nav.allCategories },
+    ...(categories ?? []).map((c) => ({ value: c.slug, label: c.name })),
+  ];
   return (
-    <form
-      action="/search"
-      role="search"
-      className={cn(
-        "flex h-11 items-center rounded-full border border-border bg-card p-1 focus-within:ring-3 focus-within:ring-ring/60 lg:h-10",
-        className,
-      )}
-    >
-      {categories && categories.length > 0 && (
-        <div className="relative flex h-full shrink-0 items-center border-r border-border">
-          <select
-            name="category"
-            defaultValue=""
-            aria-label={t.nav.categories}
-            className="h-full max-w-52 cursor-pointer appearance-none truncate rounded-l-full field-sizing-content bg-transparent pr-8 pl-3 text-xs font-medium outline-none hover:bg-sand-deep"
-          >
-            <option value="">{t.nav.allCategories}</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <ChevronDownIcon aria-hidden className="pointer-events-none absolute right-2.5 size-3.5 text-foreground" />
-        </div>
-      )}
-      <label className="flex min-w-0 flex-1 items-center">
-        <input
+    <form action="/search" role="search" className={cn("w-full", className)}>
+      <InputGroup className="h-14 rounded-full border-border bg-card p-1">
+        {options.length > 1 && (
+          <>
+            <Select name="category" defaultValue="" items={options}>
+              <SelectTrigger
+                aria-label={t.nav.categories}
+                className="max-w-60 shrink-0 rounded-full border-0 pl-5 font-medium text-foreground data-placeholder:text-foreground hover:bg-muted data-[size=default]:h-full"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="start" alignItemWithTrigger={false} sideOffset={10} className="min-w-64">
+                <SelectGroup>
+                  {options.map((o) => (
+                    <SelectItem key={o.value} value={o.value}>
+                      {o.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <Separator orientation="vertical" className="mx-1 my-2" />
+          </>
+        )}
+        <InputGroupInput
           name="q"
           type="search"
           placeholder={t.common.searchPlaceholder}
           aria-label={t.common.search}
-          className="h-full w-full min-w-0 bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground"
         />
-      </label>
-      <button
-        type="submit"
-        aria-label={t.common.search}
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-olive text-sand-light outline-none hover:bg-olive-deep focus-visible:ring-3 focus-visible:ring-ring/60 lg:size-8"
-      >
-        <SearchIcon aria-hidden className="size-4" />
-      </button>
+        <Button type="submit" size="icon" aria-label={t.common.search}>
+          <SearchIcon aria-hidden />
+        </Button>
+      </InputGroup>
     </form>
   );
 }

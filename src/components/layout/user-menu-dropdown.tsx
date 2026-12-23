@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { t } from "@/i18n/ka";
 import { logoutAction } from "@/lib/auth/actions";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,16 +21,16 @@ export function UserMenuDropdown({ name }: { name: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon-lg" aria-label={t.common.account} className="rounded-full hover:bg-sand-deep" />
+          <Button variant="ghost" size="icon-lg" aria-label={t.common.account} />
         }
       >
-        <span className="flex size-8 items-center justify-center rounded-full bg-olive text-sm font-bold text-sand-light">
-          {initial}
-        </span>
+        <Avatar>
+          <AvatarFallback>{initial}</AvatarFallback>
+        </Avatar>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56 rounded-xl border border-border bg-card shadow-none ring-0">
+      <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuGroup>
-          <DropdownMenuLabel className="truncate">{name}</DropdownMenuLabel>
+          <DropdownMenuLabel className="truncate text-sm">{name}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<Link href="/account" />}>{t.common.account}</DropdownMenuItem>

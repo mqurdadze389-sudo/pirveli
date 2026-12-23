@@ -21,14 +21,14 @@ export function AuthCard({
 }) {
   return (
     <div className="container-page flex justify-center py-12 sm:py-20">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-xl">
         <CardHeader>
-          <CardTitle className="text-xl">{title}</CardTitle>
+          <CardTitle><h1 className="type-section">{title}</h1></CardTitle>
           {description && <CardDescription>{description}</CardDescription>}
         </CardHeader>
         <CardContent>{children}</CardContent>
         {footer && (
-          <CardFooter className="justify-center text-sm text-muted-foreground">{footer}</CardFooter>
+          <CardFooter className="justify-center text-muted-foreground">{footer}</CardFooter>
         )}
       </Card>
     </div>
