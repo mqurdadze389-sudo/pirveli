@@ -60,7 +60,7 @@ A user has one `role` (`buyer` / `seller` / `admin`), and a seller owns exactly 
   - `middleware.ts` guards `/account/*`, `/seller/*`, and `/admin/*` by role
   - Email verification and password reset use one-time tokens sent through Resend
 - **Validation:** Zod schemas shared by forms (react-hook-form) and Server Actions
-- **Images:** Cloudinary signed direct uploads (the browser uploads to Cloudinary, and the DB stores `publicId` + URL). `next/image` with a Cloudinary loader
+- **Images:** the browser sends each photo to `/api/upload`, which checks it (real photo, max 2 MB, rate limit) and stores it in Cloudinary as WebP. The DB stores `publicId` + URL
 - **Payments:** `PaymentProvider` interface:
   ```ts
   interface PaymentProvider {

@@ -28,7 +28,7 @@ export async function MobileNavLoader() {
     categoriesOrNone(),
     getSessionClaims(),
   ]);
-  return <MobileNav categories={categories} user={claims ? { name: claims.name } : null} />;
+  return <MobileNav categories={categories} user={claims ? { name: claims.name, role: claims.role } : null} />;
 }
 
 export { MobileNavFallback };

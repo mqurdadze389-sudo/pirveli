@@ -1,13 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { PackageIcon, SparklesIcon, TruckIcon } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { getRepo, type ProductDetail } from "@/lib/repos";
+import { imageUrl } from "@/lib/image-url";
 import { formatPrice } from "@/lib/money";
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -46,10 +49,17 @@ async function ProductBody({ params }: Pick<PageProps<"/p/[slug]">, "params">) {
 
         {/* Details */}
         <div className="min-w-0 self-start">
-          <p className="font-medium text-olive">
+          <Link
+            href={`/shop/${product.shop.slug}`}
+            className="flex min-h-11 w-fit items-center gap-3 font-medium text-olive underline-offset-4 hover:underline"
+          >
+            <Avatar aria-hidden>
+              {product.shop.logo && <AvatarImage src={imageUrl(product.shop.logo, 120)} alt="" />}
+              <AvatarFallback>{product.shop.name.charAt(0)}</AvatarFallback>
+            </Avatar>
             <span className="sr-only">{t.product.shop}: </span>
             {product.shop.name}
-          </p>
+          </Link>
           <h1 className="mt-2 type-section break-words">{product.title}</h1>
           <p className="mt-4 text-3xl font-semibold tabular-nums">{priceLabel(product)}</p>
           <StockNote product={product} />

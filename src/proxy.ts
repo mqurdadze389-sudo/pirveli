@@ -29,7 +29,9 @@ export async function proxy(request: NextRequest) {
   const rule = PROTECTED_PREFIXES.find(
     (r) => pathname === r.prefix || pathname.startsWith(`${r.prefix}/`),
   );
-  if (rule) {
+  // A form posted after the access token expired: the action renews it (getActionUser) and authorizes.
+  const renewableAction = !claims && hasRefresh && request.method === "POST";
+  if (rule && !renewableAction) {
     if (!claims) {
       const url = new URL("/login", request.url);
       url.searchParams.set("next", here);

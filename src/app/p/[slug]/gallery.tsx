@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { imageUrl } from "@/lib/image-url";
 import { cn } from "@/lib/utils";
 
 /** Main square image plus thumbnails that swap it in. */
@@ -12,9 +13,9 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
 
   return (
     <div className="grid gap-4">
-      {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary loader lands in Phase 4 */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={main}
+        src={imageUrl(main, 1400)}
         alt={index === 0 ? title : `${title}, ფოტო ${index + 1}`}
         className="aspect-square w-full overflow-hidden rounded-3xl bg-sand-deep object-cover"
       />
@@ -33,7 +34,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
                 )}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" loading="lazy" className="aspect-square w-full bg-sand-deep object-cover" />
+                <img src={imageUrl(src, 300)} alt="" loading="lazy" className="aspect-square w-full bg-sand-deep object-cover" />
               </Button>
             </li>
           ))}

@@ -19,7 +19,7 @@ export async function UserMenu() {
       </Link>
     );
   }
-  return <UserMenuDropdown name={claims.name} />;
+  return <UserMenuDropdown name={claims.name} role={claims.role} />;
 }
 
 export function UserMenuFallback() {

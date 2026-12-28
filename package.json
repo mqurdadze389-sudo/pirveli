@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
+    "shop": "tsx scripts/shop.ts",
+    "check:images": "tsx --conditions=react-server scripts/check-images.ts",
+    "check:admin": "tsx --conditions=react-server scripts/check-admin.ts",
     "check:google": "tsx --conditions=react-server scripts/check-google-signin.ts",
     "check:limit": "tsx scripts/check-burst-limit.ts"
   },

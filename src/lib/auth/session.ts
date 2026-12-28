@@ -117,12 +117,32 @@ export const getCurrentUser = cache(async (): Promise<UserRecord | null> => {
   return user;
 });
 
+/**
+ * For Server Actions: getCurrentUser, but an expired access token is renewed first. The proxy only
+ * renews on page loads, so a long-open form would otherwise be refused after 15 minutes.
+ */
+export async function getActionUser(): Promise<UserRecord | null> {
+  const user = await getCurrentUser();
+  if (user) return user;
+  const jar = await cookies();
+  const tokens = await rotateRefreshToken(jar.get(REFRESH_COOKIE)?.value);
+  if (!tokens) return null;
+  await setTokenCookies(tokens);
+  const claims = await verifyAccessToken(tokens.accessToken);
+  return claims ? (await getRepo()).findUserById(claims.sub) : null;
+}
+
 export type CurrentUser = UserRecord;
 
 /** For pages/actions: returns the user or redirects to /login. */
 export async function requireUser(nextPath = "/account"): Promise<CurrentUser> {
   const user = await getCurrentUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(nextPath)}`);
+  if (!user) {
+    // A valid token whose user is banned or deleted: the refresh route clears it. Sent straight to
+    // /login, the proxy would still see a signed-in user and bounce them back here forever.
+    const path = (await getSessionClaims()) ? "/api/auth/refresh" : "/login";
+    redirect(`${path}?next=${encodeURIComponent(nextPath)}`);
+  }
   return user;
 }
 

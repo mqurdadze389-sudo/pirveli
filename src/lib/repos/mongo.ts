@@ -3,9 +3,11 @@ import { User } from "@/models/User";
 import { AuthToken } from "@/models/AuthToken";
 import { RateLimit } from "@/models/RateLimit";
 import { Category } from "@/models/Category";
-import { Product } from "@/models/Product";
+import { Product, type ProductDoc } from "@/models/Product";
 import { Shop } from "@/models/Shop";
-import { DuplicateEmailError, type Repo, type UserRecord } from "./types";
+import { slugify } from "@/lib/slug";
+import { isValidObjectId } from "mongoose";
+import { DuplicateEmailError, type Repo, type SellerProduct, type UserRecord } from "./types";
 
 type UserLike = {
   _id: unknown;
@@ -151,8 +153,8 @@ export const mongoRepo: Repo = {
     return c ? toCategory(c) : null;
   },
 
-  async listProducts({ categoryId, q, sort = "new", maxPrice, limit = 48 } = {}) {
-    const shops = await Shop.find({ status: "approved" }).select("name").lean();
+  async listProducts({ categoryId, shopId, q, sort = "new", maxPrice, limit = 48 } = {}) {
+    const shops = await Shop.find({ status: "approved", ...(shopId && { _id: shopId }) }).select("name").lean();
     const shopNames = new Map(shops.map((s) => [String(s._id), s.name]));
     const filter: Record<string, unknown> = { status: "active", shop: { $in: shops.map((s) => s._id) } };
     if (maxPrice) filter.price = { $lte: maxPrice };
@@ -180,7 +182,7 @@ export const mongoRepo: Repo = {
     const p = await Product.findOne({ slug, status: "active" }).lean();
     if (!p) return null;
     const [shop, category] = await Promise.all([
-      Shop.findOne({ _id: p.shop, status: "approved" }).select("name slug shipping").lean(),
+      Shop.findOne({ _id: p.shop, status: "approved" }).select("name slug logo shipping").lean(),
       Category.findById(p.category).lean(),
     ]);
     if (!shop || !category) return null;
@@ -209,6 +211,7 @@ export const mongoRepo: Repo = {
       shop: {
         name: shop.name,
         slug: shop.slug,
+        logo: shop.logo?.url ?? null,
         shipping: {
           tbilisi: shop.shipping?.tbilisi ?? 0,
           regions: shop.shipping?.regions ?? 0,
@@ -218,7 +221,95 @@ export const mongoRepo: Repo = {
       category: toCategory(category),
     };
   },
+
+  async getShop(slug) {
+    const s = await Shop.findOne({ slug, status: "approved" }).lean();
+    return s && {
+      id: String(s._id),
+      name: s.name,
+      bio: s.bio ?? "",
+      logo: s.logo?.url ?? null,
+      banner: s.banner?.url ?? null,
+    };
+  },
+
+  async getOwnShop(ownerId) {
+    const s = await Shop.findOne({ owner: ownerId }).lean();
+    return s && {
+      id: String(s._id),
+      name: s.name,
+      slug: s.slug,
+      bio: s.bio ?? "",
+      status: s.status,
+      logo: s.logo ?? null,
+      banner: s.banner ?? null,
+      shipping: {
+        tbilisi: s.shipping?.tbilisi ?? 0,
+        regions: s.shipping?.regions ?? 0,
+        processingDays: s.shipping?.processingDays ?? 3,
+      },
+    };
+  },
+
+  async openShop(ownerId, input) {
+    try {
+      await Shop.create({ ...input, owner: ownerId, slug: slugify(input.name) });
+    } catch (err) {
+      const e = err as { code?: number; keyPattern?: { owner?: number } };
+      if (e.code !== 11000 || !e.keyPattern?.owner) throw err;
+    }
+    await User.updateOne({ _id: ownerId, role: "buyer" }, { $set: { role: "seller" } });
+  },
+
+  async updateOwnShop(ownerId, { logo, banner, ...input }) {
+    await Shop.updateOne(
+      { owner: ownerId },
+      {
+        $set: { ...input, ...(logo && { logo }), ...(banner && { banner }) },
+        $unset: { ...(!logo && { logo: 1 }), ...(!banner && { banner: 1 }) },
+      },
+      { runValidators: true },
+    );
+  },
+
+  async listOwnProducts(shopId) {
+    return (await Product.find({ shop: shopId }).sort({ createdAt: -1 }).lean()).map(toSellerProduct);
+  },
+
+  async getOwnProduct(shopId, id) {
+    if (!isValidObjectId(id)) return null;
+    const p = await Product.findOne({ _id: id, shop: shopId }).lean();
+    return p && toSellerProduct(p);
+  },
+
+  async createProduct(shopId, { categoryId, ...input }) {
+    await Product.create({ ...input, category: categoryId, shop: shopId, slug: slugify(input.title) });
+  },
+
+  async updateOwnProduct(shopId, id, { categoryId, ...input }) {
+    if (!isValidObjectId(id)) return false;
+    const res = await Product.updateOne(
+      { _id: id, shop: shopId },
+      { $set: { ...input, category: categoryId } },
+      { runValidators: true },
+    );
+    return res.matchedCount === 1;
+  },
 };
+
+function toSellerProduct(p: ProductDoc & { _id: unknown }): SellerProduct {
+  return {
+    id: String(p._id),
+    title: p.title,
+    slug: p.slug,
+    description: p.description ?? "",
+    categoryId: String(p.category),
+    price: p.price,
+    stock: p.stock ?? null,
+    images: (p.images ?? []).map(({ url, publicId }) => ({ url, publicId })),
+    status: p.status,
+  };
+}
 
 function toCategory(c: { _id: unknown; name: string; slug: string }) {
   return { id: String(c._id), name: c.name, slug: c.slug };

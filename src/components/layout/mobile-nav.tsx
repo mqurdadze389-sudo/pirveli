@@ -6,6 +6,7 @@ import { MenuIcon } from "lucide-react";
 import { t } from "@/i18n/ka";
 import { cn } from "@/lib/utils";
 import { logoutAction } from "@/lib/auth/actions";
+import type { UserRole } from "@/models/User";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -39,7 +40,7 @@ export function MobileNav({
   user,
 }: {
   categories: NavCategory[];
-  user: { name: string } | null;
+  user: { name: string; role: UserRole } | null;
 }) {
   const pathname = usePathname();
 
@@ -82,6 +83,7 @@ export function MobileNav({
             <div className="flex flex-col">
               <p className="truncate px-3 text-lg font-semibold">{user.name}</p>
               {navLink("/account", t.common.account)}
+              {user.role === "admin" && navLink("/admin", t.nav.admin)}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2">
@@ -117,7 +119,7 @@ export function MobileNav({
 
           <section className="flex flex-col">
             <h2 className="author mx-3 mb-1 text-sm text-muted-foreground">{t.nav.forMakers}</h2>
-            {navLink("/sell", t.nav.openShop)}
+            {user?.role === "seller" ? navLink("/seller", t.nav.sellerDashboard) : navLink("/sell", t.nav.openShop)}
           </section>
 
           {user && (

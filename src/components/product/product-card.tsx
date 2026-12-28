@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { imageUrl } from "@/lib/image-url";
 import { formatPrice } from "@/lib/money";
 import { t } from "@/i18n/ka";
 import type { WishlistItem } from "@/lib/wishlist";
@@ -13,10 +14,9 @@ export function ProductCard({ product }: { product: WishlistItem & { hasVariants
       <Link href={`/p/${slug}`} className="block h-full outline-none">
         <div className="aspect-square overflow-hidden bg-sand-deep">
           {image && (
-            // Plain <img> until Cloudinary + next/image loader lands in Phase 4.
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={image}
+              src={imageUrl(image, 800)}
               alt=""
               loading="lazy"
               className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-104 motion-reduce:transition-none"

@@ -24,6 +24,7 @@ import { GridSkeleton } from "@/components/catalog/grid-skeleton";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { getHomeData, type HomeData, type HomeMaker } from "@/lib/queries/home";
 import { ScrollRow } from "@/components/catalog/scroll-row";
+import { imageUrl } from "@/lib/image-url";
 import { formatPrice } from "@/lib/money";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -212,7 +213,7 @@ function MakerCard({ maker }: { maker: HomeMaker }) {
                 <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-sand-deep">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={p.image!}
+                    src={imageUrl(p.image!, 400)}
                     alt={p.title}
                     loading="lazy"
                     className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -248,7 +249,7 @@ function CategoryTiles({ categories }: { categories: HomeData["categories"] }) {
                   <CardContent className="flex h-full flex-col justify-between gap-8 sm:gap-12">
                     {c.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={c.image} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+                      <img src={imageUrl(c.image, 600)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
                     ) : (
                       <Icon className="size-10 text-olive transition-colors group-hover:text-sand-light sm:size-14" strokeWidth={1.4} aria-hidden />
                     )}

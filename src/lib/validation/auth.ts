@@ -8,7 +8,7 @@ const email = z
   .toLowerCase()
   .pipe(z.email({ error: "შეიყვანე სწორი ელფოსტა" }));
 
-const password = z
+export const password = z
   .string()
   .min(8, { error: "პაროლი უნდა შედგებოდეს მინიმუმ 8 სიმბოლოსგან" })
   .max(128, { error: "პაროლი ძალიან გრძელია" })

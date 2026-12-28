@@ -1,4 +1,6 @@
 import type { UserRole } from "@/models/User";
+import type { ProductStatus } from "@/models/Product";
+import type { ShopStatus } from "@/models/Shop";
 import type { AuthTokenType } from "@/models/AuthToken";
 
 /**
@@ -79,7 +81,7 @@ export type ProductDetail = {
   options: { name: string; values: string[] }[];
   variants: { id: string; optionValues: Record<string, string>; price: number; stock: number | null }[];
   personalization: { enabled: boolean; label: string | null; maxLength: number; required: boolean };
-  shop: { name: string; slug: string; shipping: { tbilisi: number; regions: number; processingDays: number } };
+  shop: { name: string; slug: string; logo: string | null; shipping: { tbilisi: number; regions: number; processingDays: number } };
   category: HomeCategory;
 };
 
@@ -91,12 +93,56 @@ export interface CatalogRepo {
   getCategory(slug: string): Promise<HomeCategory | null>;
   listProducts(opts?: {
     categoryId?: string;
+    shopId?: string;
     q?: string;
     sort?: ProductSort;
     maxPrice?: number; // tetri
     limit?: number;
   }): Promise<HomeProduct[]>;
   getProduct(slug: string): Promise<ProductDetail | null>;
+  getShop(slug: string): Promise<PublicShop | null>;
 }
 
-export type Repo = AuthRepo & CatalogRepo;
+export type StoredImage = { url: string; publicId: string };
+
+export type PublicShop = { id: string; name: string; bio: string; logo: string | null; banner: string | null };
+
+export type SellerShop = {
+  id: string;
+  name: string;
+  slug: string;
+  bio: string;
+  status: ShopStatus;
+  logo: StoredImage | null;
+  banner: StoredImage | null;
+  shipping: { tbilisi: number; regions: number; processingDays: number };
+};
+export type ShopInput = Pick<SellerShop, "name" | "bio" | "shipping">;
+
+export type SellerProduct = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  categoryId: string;
+  price: number;
+  stock: number | null;
+  images: StoredImage[];
+  status: ProductStatus;
+};
+export type ProductInput = Pick<SellerProduct, "title" | "description" | "categoryId" | "price" | "stock" | "images">;
+
+/** A merchant's own data. Product calls take the shop id so nobody can reach another shop's products. */
+export interface SellerRepo {
+  getOwnShop(ownerId: string): Promise<SellerShop | null>;
+  /** Opens a pending shop and makes a buyer a seller. Does nothing more if the user already has one. */
+  openShop(ownerId: string, input: ShopInput): Promise<void>;
+  updateOwnShop(ownerId: string, input: ShopInput & Pick<SellerShop, "logo" | "banner">): Promise<void>;
+  listOwnProducts(shopId: string): Promise<SellerProduct[]>;
+  getOwnProduct(shopId: string, id: string): Promise<SellerProduct | null>;
+  createProduct(shopId: string, input: ProductInput): Promise<void>;
+  /** False if the shop has no such product. */
+  updateOwnProduct(shopId: string, id: string, input: ProductInput): Promise<boolean>;
+}
+
+export type Repo = AuthRepo & CatalogRepo & SellerRepo;

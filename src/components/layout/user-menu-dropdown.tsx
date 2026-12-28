@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { t } from "@/i18n/ka";
 import { logoutAction } from "@/lib/auth/actions";
+import type { UserRole } from "@/models/User";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function UserMenuDropdown({ name }: { name: string }) {
+export function UserMenuDropdown({ name, role }: { name: string; role: UserRole }) {
   const initial = name.trim().charAt(0).toUpperCase() || "?";
   return (
     <DropdownMenu>
@@ -34,7 +35,8 @@ export function UserMenuDropdown({ name }: { name: string }) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<Link href="/account" />}>{t.common.account}</DropdownMenuItem>
-        {/* Seller (/seller) and admin (/admin) links return in Phase 4, once those dashboards exist. */}
+        {role === "admin" && <DropdownMenuItem render={<Link href="/admin" />}>{t.nav.admin}</DropdownMenuItem>}
+        {role === "seller" && <DropdownMenuItem render={<Link href="/seller" />}>{t.nav.sellerDashboard}</DropdownMenuItem>}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => logoutAction()}>{t.common.logout}</DropdownMenuItem>
       </DropdownMenuContent>

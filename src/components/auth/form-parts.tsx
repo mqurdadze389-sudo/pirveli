@@ -42,10 +42,10 @@ export function Field({ label, name, errors, hint, id, ...props }: FieldProps) {
   );
 }
 
-export function SubmitButton({ children }: { children: React.ReactNode }) {
+export function SubmitButton({ children, disabled }: { children: React.ReactNode; disabled?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="lg" className="w-full" disabled={pending}>
+    <Button type="submit" size="lg" className="w-full" disabled={pending || disabled}>
       {pending ? t.auth.submitting : children}
     </Button>
   );
